@@ -1,79 +1,52 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LSPE Area Dashboard</title><style id="lspCss">
-  .db{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif;color:#1f2d2d;max-width:1700px;margin:0 auto;padding:14px}
-  .db-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:3px solid #0b8a8a;padding-bottom:10px;margin-bottom:10px}
-  .db-logo{height:56px;display:flex;align-items:center}
-  .db-logo img{height:56px;width:auto;display:block}
-  .db-logo svg{height:56px;width:auto;display:none}
-  .db-head .t{flex:1;min-width:240px}
-  .db-head .eb{font-size:11px;letter-spacing:.12em;color:#667;text-transform:uppercase}
-  .db-head h1{margin:0;font-size:22px;color:#0b5c5c;letter-spacing:.02em}
-  .db-head .sub{font-size:12px;color:#667;margin-top:2px}
-  .warn{font-size:12px;color:#8a5a00;background:#fff7e6;border:1px solid #f0d9a8;border-radius:6px;padding:7px 10px;margin-bottom:10px;line-height:1.7}
-  .grid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(340px,1fr);gap:14px;align-items:start}
-  @media(max-width:1100px){.grid{grid-template-columns:1fr}}
-  .card{border:1px solid #d5e3e3;border-radius:10px;background:#fff;padding:10px}
-  .card h2{margin:0 0 6px;font-size:15px;color:#0b5c5c}
-  .bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
-  .btn{border:1px solid #0b8a8a;background:#fff;color:#0b5c5c;border-radius:6px;padding:5px 11px;font-size:12px;cursor:pointer}
-  .btn:hover{background:#eaf6f6}
-  .btn.on{background:#0b8a8a;color:#fff}
-  .btn.red{border-color:#c62828;color:#c62828}
-  .sel{border:1px solid #0b8a8a;border-radius:6px;padding:4px 7px;font-size:12px;color:#0b5c5c;background:#fff}
-  .num{width:64px;border:1px solid #0b8a8a;border-radius:6px;padding:4px 6px;font-size:12px;color:#0b5c5c;background:#fff}
-  .cnt{font-size:12px;color:#667}
-  .editbar{display:none;border:1px dashed #0b8a8a;border-radius:8px;background:#f4fafa;padding:8px;margin-bottom:8px}
-  .editbar.show{display:block}
-  .editbar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;font-size:12px}
-  .editbar textarea{width:100%;height:92px;font-family:ui-monospace,Consolas,monospace;font-size:11px;border:1px solid #9bb;border-radius:6px;padding:6px;box-sizing:border-box}
-  .rg{width:170px;accent-color:#0b8a8a}
-  .stage{position:relative;width:100%;background:#cfd8dc;border-radius:8px;overflow:hidden;aspect-ratio:1024/730}
-  .stage img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
-  .stage svg{position:absolute;left:0;top:0;width:100%;height:100%}
-  .stage.draw svg{cursor:crosshair;touch-action:none}
-  .stage.move svg{touch-action:none}
-  .area{cursor:pointer}
-  .stage.edit .area{cursor:move}
-  .area:hover rect[data-b]{filter:brightness(.92)}
-  .area text{pointer-events:none;font-family:system-ui,sans-serif}
-  .lg{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:#556;margin:8px 2px 0}
-  .lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .chip{border:1px solid #9bb;border-radius:16px;padding:4px 11px;font-size:12px;cursor:pointer;background:#fff;color:#0b5c5c;user-select:none}
-  .chip.on{background:#0b8a8a;color:#fff;border-color:#0b8a8a}
-  .chip.un{border-style:dashed;color:#8a5a00;border-color:#e0a84a}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:8px 0}
-  .kpi{border:1px solid #d5e3e3;border-top:3px solid #0b8a8a;border-radius:6px;padding:6px 9px}
-  .kpi b{display:block;font-size:18px;color:#0b5c5c}
-  .kpi span{font-size:11px;color:#667}
-  .kpi.bad{border-top-color:#c62828}.kpi.bad b{color:#c62828}
-  .kpi.good{border-top-color:#2e7d32}.kpi.good b{color:#2e7d32}
-  .pb{height:12px;border-radius:6px;background:#e3eeee;position:relative;overflow:hidden;margin:4px 0 2px}
-  .pb .a{position:absolute;left:0;top:0;bottom:0;background:#0b8a8a}
-  .pb .p{position:absolute;top:-2px;bottom:-2px;width:3px;background:#e07b00}
-  .pbl{font-size:11px;color:#667;display:flex;justify-content:space-between}
-  .chartbox{position:relative;height:270px;margin-top:8px}
-  .sccard{margin-bottom:14px}
-  .schead{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:4px}
-  .schead h2{margin:0}
-  .sclg{display:flex;gap:14px;font-size:11px;color:#556;align-items:center;flex-wrap:wrap}
-  .sclg i{display:inline-block;width:22px;height:0;border-top:3px solid #0b8a8a;margin-right:5px;vertical-align:middle}
-  .sclg i.p{border-top:2px dashed #e07b00}
-  .sclg i.l3{border-top:2px dashed #7b1fa2}
-  .scbox{position:relative;width:100%;overflow:hidden;min-height:200px}
-  .sctip{position:absolute;display:none;pointer-events:none;background:rgba(20,40,40,.92);color:#fff;font-size:11px;line-height:1.6;padding:5px 8px;border-radius:5px;white-space:nowrap;z-index:5}
-  .scn{font-size:11px;color:#667;margin-top:4px;line-height:1.6}
-  .tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
-  .tbl th{background:#0b8a8a;color:#fff;padding:5px 7px;text-align:right;white-space:nowrap}
-  .tbl th:first-child,.tbl td:first-child{text-align:left}
-  .tbl td{padding:5px 7px;text-align:right;border-bottom:1px solid #e3eeee}
-  .tbl tr:nth-child(even) td{background:#f4fafa}
-  .neg{color:#c62828}.pos{color:#2e7d32}.mut{color:#889}
-  .hint{padding:12px 8px;text-align:center;color:#667;font-size:13px}
-  details.dt{margin-top:12px;border:1px solid #d5e3e3;border-radius:8px;background:#f7fafa}
-  details.dt summary{cursor:pointer;padding:8px 12px;font-size:13px;font-weight:600;color:#0b5c5c}
-  details.dt .b{padding:8px 14px 10px;font-size:12px;color:#445;line-height:1.8;border-top:1px solid #d5e3e3}
-  #imgfail{display:none}
+.db{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif;color:#1f2d2d;max-width:1700px;margin:0 auto;padding:14px}
+.db-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:3px solid #0b8a8a;padding-bottom:10px;margin-bottom:10px}
+.db-logo{height:56px;display:flex;align-items:center}.db-logo img{height:56px;width:auto;display:block}.db-logo svg{height:56px;width:auto;display:none}
+.db-head .t{flex:1;min-width:240px}.db-head .eb{font-size:11px;letter-spacing:.12em;color:#667;text-transform:uppercase}
+.db-head h1{margin:0;font-size:22px;color:#0b5c5c;letter-spacing:.02em}.db-head .sub{font-size:12px;color:#667;margin-top:2px}
+.warn{font-size:12px;color:#8a5a00;background:#fff7e6;border:1px solid #f0d9a8;border-radius:6px;padding:7px 10px;margin-bottom:10px;line-height:1.7}
+.grid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(340px,1fr);gap:14px;align-items:start}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid #d5e3e3;border-radius:10px;background:#fff;padding:10px}.card h2{margin:0 0 6px;font-size:15px;color:#0b5c5c}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.btn{border:1px solid #0b8a8a;background:#fff;color:#0b5c5c;border-radius:6px;padding:5px 11px;font-size:12px;cursor:pointer}
+.btn:hover{background:#eaf6f6}.btn.on{background:#0b8a8a;color:#fff}.btn.red{border-color:#c62828;color:#c62828}
+.sel{border:1px solid #0b8a8a;border-radius:6px;padding:4px 7px;font-size:12px;color:#0b5c5c;background:#fff}
+.num{width:64px;border:1px solid #0b8a8a;border-radius:6px;padding:4px 6px;font-size:12px;color:#0b5c5c;background:#fff}.cnt{font-size:12px;color:#667}
+.editbar{display:none;border:1px dashed #0b8a8a;border-radius:8px;background:#f4fafa;padding:8px;margin-bottom:8px}.editbar.show{display:block}
+.editbar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;font-size:12px}
+.editbar textarea{width:100%;height:92px;font-family:ui-monospace,Consolas,monospace;font-size:11px;border:1px solid #9bb;border-radius:6px;padding:6px;box-sizing:border-box}
+.rg{width:170px;accent-color:#0b8a8a}
+.stage{position:relative;width:100%;background:#cfd8dc;border-radius:8px;overflow:hidden;aspect-ratio:1024/730}
+.stage img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.stage svg{position:absolute;left:0;top:0;width:100%;height:100%}.stage.draw svg{cursor:crosshair;touch-action:none}.stage.move svg{touch-action:none}
+.area{cursor:pointer}.stage.edit .area{cursor:move}.area:hover rect[data-b]{filter:brightness(.92)}.area text{pointer-events:none;font-family:system-ui,sans-serif}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:#556;margin:8px 2px 0}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1px solid #9bb;border-radius:16px;padding:4px 11px;font-size:12px;cursor:pointer;background:#fff;color:#0b5c5c;user-select:none}
+.chip.on{background:#0b8a8a;color:#fff;border-color:#0b8a8a}.chip.un{border-style:dashed;color:#8a5a00;border-color:#e0a84a}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:8px 0}
+.kpi{border:1px solid #d5e3e3;border-top:3px solid #0b8a8a;border-radius:6px;padding:6px 9px}.kpi b{display:block;font-size:18px;color:#0b5c5c}.kpi span{font-size:11px;color:#667}
+.kpi.bad{border-top-color:#c62828}.kpi.bad b{color:#c62828}.kpi.good{border-top-color:#2e7d32}.kpi.good b{color:#2e7d32}
+.pb{height:12px;border-radius:6px;background:#e3eeee;position:relative;overflow:hidden;margin:4px 0 2px}
+.pb .a{position:absolute;left:0;top:0;bottom:0;background:#0b8a8a}.pb .p{position:absolute;top:-2px;bottom:-2px;width:3px;background:#e07b00}
+.pbl{font-size:11px;color:#667;display:flex;justify-content:space-between}.chartbox{position:relative;height:270px;margin-top:8px}
+.sccard{margin-bottom:14px}.schead{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:4px}.schead h2{margin:0}
+.sclg{display:flex;gap:14px;font-size:11px;color:#556;align-items:center;flex-wrap:wrap}
+.sclg i{display:inline-block;width:22px;height:0;border-top:3px solid #0b8a8a;margin-right:5px;vertical-align:middle}
+.sclg i.p{border-top:2px dashed #e07b00}.sclg i.l3{border-top:2px dashed #7b1fa2}
+.scbox{position:relative;width:100%;overflow:hidden;min-height:200px}
+.sctip{position:absolute;display:none;pointer-events:none;background:rgba(20,40,40,.92);color:#fff;font-size:11px;line-height:1.6;padding:5px 8px;border-radius:5px;white-space:nowrap;z-index:5}
+.scn{font-size:11px;color:#667;margin-top:4px;line-height:1.6}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}.tbl th{background:#0b8a8a;color:#fff;padding:5px 7px;text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl td{padding:5px 7px;text-align:right;border-bottom:1px solid #e3eeee}.tbl tr:nth-child(even) td{background:#f4fafa}
+.neg{color:#c62828}.pos{color:#2e7d32}.mut{color:#889}.hint{padding:12px 8px;text-align:center;color:#667;font-size:13px}
+details.dt{margin-top:12px;border:1px solid #d5e3e3;border-radius:8px;background:#f7fafa}
+details.dt summary{cursor:pointer;padding:8px 12px;font-size:13px;font-weight:600;color:#0b5c5c}
+details.dt .b{padding:8px 14px 10px;font-size:12px;color:#445;line-height:1.8;border-top:1px solid #d5e3e3}
+#imgfail{display:none}
 
 body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
   <div class="db-head">
@@ -89,7 +62,7 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
     <div class="t">
       <div class="eb">Project</div>
       <h1>MATERIAL TANKS CONSTRUCTION WORK</h1>
-      <div class="sub">Area Dashboard: Piping Fit-up &amp; Welding DI | WELD CAT = F, TYPE = PIPE, UNIT not blank | Actual counted by Welding date | Cut-off 17 Dec 2026</div>
+      <div class="sub">Area Dashboard: Piping Fit-up &amp; Welding DI | WELD CAT = F, TYPE = PIPE, UNIT not blank | Actual counted by Welding date | Cut-off 20 Dec 2026</div>
     </div>
   </div>
   <div class="warn" id="stageWarn">
@@ -124,8 +97,7 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
           <span><b>Tools:</b></span>
           <button class="btn on" id="bDraw">Draw new frame</button>
           <button class="btn" id="bMove">Move / Resize / Rotate</button>
-          <span>area:</span>
-          <select class="sel" id="selArea"></select>
+          <span>area:</span><select class="sel" id="selArea"></select>
           <button class="btn red" id="bDel">Delete frame of this area</button>
           <button class="btn red" id="bReset">Clear all</button>
         </div>
@@ -133,9 +105,7 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
           <span id="angLab"><b>Angle of the frame to draw (°)</b></span>
           <input type="range" class="rg" id="angRg" min="-180" max="180" step="1" value="0">
           <input type="number" class="num" id="angIn" min="-180" max="180" step="0.5" value="0">
-          <button class="btn" id="aM15">-15°</button>
-          <button class="btn" id="aP15">+15°</button>
-          <button class="btn" id="aZero">0°</button>
+          <button class="btn" id="aM15">-15°</button><button class="btn" id="aP15">+15°</button><button class="btn" id="aZero">0°</button>
         </div>
         <div class="row" id="editHint" style="color:#556"></div>
         <div class="row"><b>Frame coordinates (JSON)</b> <button class="btn" id="bCopy">Copy</button> <button class="btn" id="bImp">Import from this text</button> <span class="cnt" id="jmsg"></span></div>
@@ -178,38 +148,37 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
     "TANK B":{x:0.5828,y:0.6746,w:0.0821,h:0.0572,r:36},
     "BOG":{x:0.5252,y:0.792,w:0.0753,h:0.0551,r:34.8}
   };
-  // Full-period Actual DI: PIPING ONSHORE (15), cut-off 17 Dec 2026.
-  // WELD CAT F, TYPE PIPE, UNIT not blank, Trestle excluded, valid Welding date.
+  // Actual DI recalculated for the full period from file (16), cut-off 20 Dec 2026.
   var raw={
-    "Unit 18":{"11-15":36,"11-16":40,"11-17":36,"11-18":8,"11-20":8,"11-22":36,"11-24":44,"11-25":36,"11-26":16,"11-27":24,"11-28":32,"11-29":44,"11-30":24,"12-01":24,"12-02":24,"12-03":32,"12-04":34.75,"12-05":23.25,"12-06":56,"12-07":56,"12-09":64.75,"12-10":22.5,"12-15":36,"12-16":7.5},
+    "Unit 18":{"11-15":36,"11-16":40,"11-17":36,"11-18":8,"11-20":8,"11-22":36,"11-24":44,"11-25":36,"11-26":16,"11-27":24,"11-28":32,"11-29":44,"11-30":24,"12-01":24,"12-02":24,"12-03":32,"12-04":34.75,"12-05":23.25,"12-06":56,"12-07":56,"12-09":64.75,"12-10":22.5,"12-15":36,"12-16":7.5,"12-19":3.75},
     "Unit 50-1":{"07-13":8,"07-14":34,"07-15":8,"07-16":56,"07-17":18,"07-18":46,"07-20":80,"07-21":70,"07-22":36,"07-23":46,"07-24":46,"07-25":46,"07-27":36,"07-28":18,"07-29":46,"07-30":46,"08-01":28,"08-04":28,"08-05":16,"08-07":28,"08-08":28,"08-17":8,"08-18":8,"08-19":16,"08-20":8,"09-03":28,"09-04":28,"09-11":28,"09-15":28,"09-21":28,"09-22":28,"09-23":18,"09-24":34,"09-28":26,"09-29":8,"10-01":18,"10-02":16,"10-03":36,"10-05":28,"10-06":64,"10-09":8,"10-12":28,"10-13":28,"10-17":28,"10-18":28,"10-20":12,"10-21":6,"10-26":8,"10-27":26.25,"10-28":11,"11-07":6.25,"11-08":36,"11-09":28,"11-11":9.25,"11-26":79.5,"11-27":44,"11-28":36,"11-30":34,"12-01":8,"12-02":56,"12-03":12},
-    "Unit 50-2":{"11-09":40,"11-10":32,"11-11":20,"11-12":8,"11-13":20,"11-14":28,"11-15":32,"11-16":32,"11-17":24,"11-18":28,"11-19":24,"11-20":56,"11-21":12,"11-23":8,"11-25":32,"11-26":12,"11-27":40,"11-28":28,"11-30":8,"12-01":32,"12-02":32,"12-03":8,"12-04":72,"12-05":32,"12-06":48,"12-07":53.5,"12-08":36.5,"12-09":24,"12-10":32,"12-11":41.5,"12-13":78.5,"12-14":24,"12-15":46,"12-16":16,"12-17":28},
+    "Unit 50-2":{"11-09":40,"11-10":32,"11-11":20,"11-12":8,"11-13":20,"11-14":28,"11-15":32,"11-16":32,"11-17":24,"11-18":28,"11-19":24,"11-20":56,"11-21":12,"11-23":8,"11-25":32,"11-26":12,"11-27":40,"11-28":28,"11-30":8,"12-01":32,"12-02":32,"12-03":8,"12-04":72,"12-05":32,"12-06":48,"12-07":53.5,"12-08":36.5,"12-09":24,"12-10":32,"12-11":41.5,"12-13":78.5,"12-14":24,"12-15":46,"12-16":16,"12-17":28,"12-18":20,"12-19":20,"12-20":18},
     "Unit 51-1":{"07-16":8,"07-29":12,"07-30":8,"08-01":12,"08-03":8,"08-04":12,"08-05":8,"08-06":12,"08-10":8,"08-19":0.75,"09-04":12,"09-06":12,"09-07":9.75,"09-10":27.75,"09-11":4.5,"09-12":17.5,"09-16":8,"09-17":20,"10-09":8},
     "Unit 51-2":{"08-15":20,"08-18":8,"08-19":20,"08-20":12,"09-03":12,"09-11":0.75,"09-19":12,"09-21":20,"09-22":8,"09-23":12,"09-24":8,"09-25":20,"09-26":8,"10-01":12,"10-02":8,"10-03":20,"10-06":16,"10-07":12,"10-08":40,"10-09":20,"10-10":20,"10-11":32,"10-12":20,"10-13":32,"10-14":40,"10-15":8,"10-16":20,"10-17":24,"10-21":40,"10-22":40,"10-23":12,"10-24":40,"10-26":36,"10-27":68,"10-28":40,"10-29":8,"10-30":20,"11-01":40,"11-02":16,"11-03":12,"11-04":44,"11-05":40,"11-08":28,"11-09":28,"11-10":28,"11-11":24,"11-12":36,"11-13":12,"11-14":28,"11-15":40,"11-16":24,"11-17":12,"11-18":36,"11-19":12,"11-27":20,"11-28":20,"11-29":56,"11-30":28,"12-01":26,"12-02":18,"12-03":0.75},
-    "Unit 72-1":{"10-05":8,"10-06":18,"10-07":18,"10-08":36,"10-09":36,"10-10":18,"10-11":36,"10-12":26,"10-13":34,"10-14":28,"10-15":28,"10-16":18,"10-17":26,"10-18":26,"10-19":28,"10-22":18,"10-23":90,"10-26":18,"10-31":8,"11-01":32,"11-06":18,"11-07":44,"11-09":36,"11-10":18,"11-11":72,"11-12":18,"11-13":72,"11-14":18,"11-15":46,"11-16":8,"11-18":36,"11-20":54,"11-21":18,"11-23":28,"11-25":36,"11-26":44,"11-27":28,"11-28":28,"11-30":28,"12-01":28,"12-03":28,"12-11":8,"12-12":28,"12-13":64,"12-14":72,"12-15":100,"12-16":92,"12-17":90},
+    "Unit 72-1":{"10-05":8,"10-06":18,"10-07":18,"10-08":36,"10-09":36,"10-10":18,"10-11":36,"10-12":26,"10-13":34,"10-14":28,"10-15":28,"10-16":18,"10-17":26,"10-18":26,"10-19":28,"10-23":90,"10-26":18,"10-31":8,"11-01":32,"11-06":18,"11-07":44,"11-09":36,"11-10":18,"11-11":72,"11-12":18,"11-13":72,"11-14":18,"11-15":46,"11-16":8,"11-18":36,"11-20":54,"11-21":18,"11-23":28,"11-24":28,"11-25":36,"11-26":16,"11-27":28,"11-28":28,"11-30":28,"12-01":28,"12-03":28,"12-11":8,"12-12":28,"12-13":64,"12-14":72,"12-15":100,"12-16":92,"12-17":90,"12-18":90,"12-19":62,"12-20":54},
     "Unit 72-2":{"11-22":24,"11-26":8,"11-28":12,"11-29":24,"11-30":12,"12-05":16,"12-06":8},
     "Unit 72-3":{"12-08":72,"12-09":90,"12-10":54,"12-11":18,"12-12":18},
-    "Unit 72-4":{"10-24":36,"10-26":72,"10-27":40,"10-28":94,"10-29":58,"10-30":84,"10-31":50,"11-01":58,"11-02":28,"11-03":46,"11-04":32,"11-05":46,"11-06":9,"11-08":16,"11-09":18,"11-10":12,"11-12":36,"11-22":24,"11-23":16,"11-24":24,"11-27":40,"11-28":16,"11-29":24,"11-30":34,"12-01":16,"12-04":32,"12-06":16,"12-10":8,"12-11":30,"12-12":9,"12-15":6,"12-17":35},
+    "Unit 72-4":{"10-24":36,"10-26":72,"10-27":40,"10-28":94,"10-29":58,"10-30":84,"10-31":50,"11-01":58,"11-02":28,"11-03":46,"11-04":32,"11-05":46,"11-06":9,"11-08":16,"11-09":18,"11-10":12,"11-12":36,"11-22":24,"11-23":16,"11-24":24,"11-27":40,"11-28":16,"11-29":24,"11-30":34,"12-01":16,"12-04":32,"12-06":16,"12-10":8,"12-11":30,"12-12":9,"12-15":6,"12-17":35,"12-18":3},
     "FLARE":{"10-23":30,"10-24":9,"10-26":3,"10-27":30,"10-28":16,"10-30":54,"10-31":46,"11-02":46,"11-03":24,"11-04":30,"11-06":60,"11-07":30,"11-08":60,"11-09":30,"11-10":46,"11-14":1,"11-17":30,"11-18":30,"11-19":38,"11-20":30,"11-21":7,"11-23":8,"11-25":21,"11-26":40,"11-27":16,"11-28":8,"11-29":30,"11-30":8,"12-02":60,"12-03":24,"12-04":30,"12-05":70,"12-06":91,"12-07":90,"12-08":60,"12-10":30,"12-14":7},
-    "TANK A":{"11-08":8,"11-20":6,"11-26":12,"11-28":2,"12-02":16,"12-04":12,"12-05":20,"12-06":40,"12-07":32,"12-08":30,"12-09":18,"12-10":8,"12-11":20,"12-12":36,"12-13":54,"12-14":40,"12-15":32,"12-16":80,"12-17":72}
+    "TANK A":{"11-08":12,"11-20":6,"11-26":12,"11-28":2,"12-02":16,"12-04":12,"12-05":20,"12-06":40,"12-07":32,"12-08":30,"12-09":18,"12-10":8,"12-11":20,"12-12":36,"12-13":54,"12-14":40,"12-15":32,"12-16":80,"12-17":72,"12-18":66,"12-19":68,"12-20":77},
+    "TANK B":{"11-26":4}
   };
-  // Only nw changed; totals, plan dates and manual flags retained.
   var info=[
-    {u:"Unit 50-1",tot:2638.75,ps:[2026,7,16], pf:[2026,12,15],nw:169},
-    {u:"Unit 50-2",tot:2052,   ps:[2026,9,20], pf:[2026,12,15],nw:138},
-    {u:"Unit 51-1",tot:266.5,  ps:[2026,8,25], pf:[2026,12,15],nw:46},
-    {u:"Unit 51-2",tot:1440,   ps:[2026,9,20], pf:[2026,12,15],nw:158},
-    {u:"Unit 18",  tot:750,    ps:[2026,11,14],pf:[2026,12,15],nw:136},
-    {u:"Unit 72-1",tot:2853.25,ps:[2026,10,5], pf:[2026,12,10],nw:95},
-    {u:"Unit 72-2",tot:492,    ps:[2026,12,3], pf:[2026,12,16],nw:11},
-    {u:"Unit 72-3",tot:436,    ps:[2026,12,11],pf:[2026,12,19],nw:14},
-    {u:"Unit 72-4",tot:3891.75,ps:[2026,10,25],pf:[2026,12,24],nw:207},
-    {u:"FLARE",    tot:4948.8, ps:[2026,10,14],pf:[2026,12,2], nw:211,manual:true},
-    {u:"TANK A",   tot:7425,   ps:[2026,11,1], pf:[2027,1,15], nw:58,manual:true},
-    {u:"TANK B",   tot:7425,   ps:[2026,12,1], pf:[2027,2,7],  nw:0,manual:true},
-    {u:"BOG",      tot:3229.8, ps:[2026,11,28],pf:[2027,1,4],  nw:0,manual:true}
+    {u:"Unit 50-1",tot:2638.75,ps:[2026,7,16],pf:[2026,12,15],nw:169},
+    {u:"Unit 50-2",tot:2052,ps:[2026,9,20],pf:[2026,12,15],nw:151},
+    {u:"Unit 51-1",tot:266.5,ps:[2026,8,25],pf:[2026,12,15],nw:46},
+    {u:"Unit 51-2",tot:1440,ps:[2026,9,20],pf:[2026,12,15],nw:158},
+    {u:"Unit 18",tot:750,ps:[2026,11,14],pf:[2026,12,15],nw:141},
+    {u:"Unit 72-1",tot:2853.25,ps:[2026,10,5],pf:[2026,12,10],nw:106},
+    {u:"Unit 72-2",tot:492,ps:[2026,12,3],pf:[2026,12,16],nw:11},
+    {u:"Unit 72-3",tot:436,ps:[2026,12,11],pf:[2026,12,19],nw:14},
+    {u:"Unit 72-4",tot:3891.75,ps:[2026,10,25],pf:[2026,12,24],nw:208},
+    {u:"FLARE",tot:4948.8,ps:[2026,10,14],pf:[2026,12,2],nw:211,manual:true},
+    {u:"TANK A",tot:7425,ps:[2026,11,1],pf:[2027,1,15],nw:92,manual:true},
+    {u:"TANK B",tot:7425,ps:[2026,12,1],pf:[2027,2,7],nw:1,manual:true},
+    {u:"BOG",tot:3229.8,ps:[2026,11,28],pf:[2027,1,4],nw:0,manual:true}
   ];
-  var CUT=new Date(2026,11,17);
+  var CUT=new Date(2026,11,20);
   function toD(a){return new Date(a[0],a[1]-1,a[2]);}
   function addD(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
   function diff(a,b){return Math.round((a-b)/864e5);}
@@ -226,32 +195,21 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
     var rows=[];
     Object.keys(raw[x.u]||{}).forEach(function(k){rows.push({d:new Date(2026,+k.slice(0,2)-1,+k.slice(3)),v:raw[x.u][k]});});
     rows.sort(function(a,b){return a.d-b.d;});
-    x.rows=rows;
-    x.act=rows.reduce(function(a,r){return a+r.v;},0);
-    x.actPct=x.act/x.tot*100;
-    x.vr=x.actPct-x.planPct;
-    x.first=rows.length?rows[0].d:null;
-    x.last=rows.length?rows[rows.length-1].d:null;
-    x.wdays=rows.length;
-    x.cal=x.first?diff(CUT,x.first)+1:0;
-    x.avg=x.first?x.act/x.cal:null;
-    x.rem=x.tot-x.act;
+    x.rows=rows;x.act=rows.reduce(function(a,r){return a+r.v;},0);
+    x.actPct=x.act/x.tot*100;x.vr=x.actPct-x.planPct;
+    x.first=rows.length?rows[0].d:null;x.last=rows.length?rows[rows.length-1].d:null;
+    x.wdays=rows.length;x.cal=x.first?diff(CUT,x.first)+1:0;
+    x.avg=x.first?x.act/x.cal:null;x.rem=x.tot-x.act;
     x.fin=(x.avg&&x.avg>0)?addD(CUT,Math.ceil(x.rem/x.avg)):null;
-    x.varDays=x.fin?diff(x.fin,x.f):null;
-    x.notDue=(CUT<s);
-    byName[x.u]=x;
+    x.varDays=x.fin?diff(x.fin,x.f):null;x.notDue=(CUT<s);byName[x.u]=x;
   });
   function colorOf(x){
-    if(x.act<=0) return x.notDue?'#cfd8dc':'#b0bec5';
-    if(x.vr>=0) return '#43a047';
-    if(x.vr>=-10) return '#ffb300';
-    return '#e53935';
+    if(x.act<=0)return x.notDue?'#cfd8dc':'#b0bec5';
+    if(x.vr>=0)return '#43a047';if(x.vr>=-10)return '#ffb300';return '#e53935';
   }
   function statusText(x){
     if(x.act<=0)return x.notDue?'Not due yet':'Not started';
-    if(x.vr>=0)return 'On or ahead of plan';
-    if(x.vr>=-10)return 'Behind plan (up to 10 pp)';
-    return 'Behind plan (over 10 pp)';
+    if(x.vr>=0)return 'On or ahead of plan';if(x.vr>=-10)return 'Behind plan (up to 10 pp)';return 'Behind plan (over 10 pp)';
   }
   function pctLabel(x){return x.act>0?fmt(x.actPct,1)+'%':(x.notDue?'Not due yet':'Not started');}
   var SC=null;
@@ -259,28 +217,19 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
     SC=(function(){
       var start=info[0].s,end=info[0].f,tot=0,map={};
       info.forEach(function(x){
-        tot+=x.tot;
-        if(x.s<start)start=x.s;
-        if(x.f>end)end=x.f;
-        if(x.first&&x.first<start)start=x.first;
+        tot+=x.tot;if(x.s<start)start=x.s;if(x.f>end)end=x.f;if(x.first&&x.first<start)start=x.first;
         x.rows.forEach(function(r){map[+r.d]=(map[+r.d]||0)+r.v;});
       });
       var days=[],A=[],P=[],c=0;
       for(var d=new Date(start);d<=end;d=addD(d,1)){
-        var p=0;
-        info.forEach(function(x){p+=x.rate*Math.min(Math.max(diff(d,x.s)+1,0),x.nd);});
-        days.push(d);P.push(p);
-        if(d<=CUT){c+=(map[+d]||0);A.push(c);}else{A.push(null);}
+        var p=0;info.forEach(function(x){p+=x.rate*Math.min(Math.max(diff(d,x.s)+1,0),x.nd);});
+        days.push(d);P.push(p);if(d<=CUT){c+=(map[+d]||0);A.push(c);}else A.push(null);
       }
-      var mag=Math.pow(10,Math.floor(Math.log(tot)/Math.LN10)),step=mag/2;
-      if(tot/step>10)step=mag;
+      var mag=Math.pow(10,Math.floor(Math.log(tot)/Math.LN10)),step=mag/2;if(tot/step>10)step=mag;
       return {days:days,A:A,P:P,tot:tot,step:step,ymax:Math.ceil(tot/step)*step,ci:diff(CUT,days[0]),cut:CUT};
     })();
     window.LSP_SC=SC;
-  }catch(err){
-    window.LSP_SC_ERR=String(err&&err.message?err.message:err);
-  }
-  // L3 original weekly values retained.
+  }catch(err){window.LSP_SC_ERR=String(err&&err.message?err.message:err);}
   var L3_ROWS=[
     ["2026-08-29",0,0,0,0,0,0,0,0,0,0,0,0,0],
     ["2026-09-05",9,1,5,7,2,9,2,1,13,0,0,0,0],
@@ -319,8 +268,7 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
   try{
     window.LSP_SC3=(function(){
       var wk=L3_ROWS.map(function(r){
-        var p=r[0].split('-'),s=0,i;
-        for(i=1;i<r.length;i++){s+=r[i];}
+        var p=r[0].split('-'),s=0,i;for(i=1;i<r.length;i++)s+=r[i];
         return {d:new Date(+p[0],+p[1]-1,+p[2]),v:s};
       });
       var days=SC.days.slice(),A=SC.A.slice(),P=SC.P.slice(),endL=wk[wk.length-1].d,d;
@@ -328,55 +276,38 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
       var L3=[],k=0,mx=0;
       days.forEach(function(dd){
         var v;
-        if(dd<=wk[0].d){v=wk[0].v;}
-        else if(dd>=endL){v=wk[wk.length-1].v;}
+        if(dd<=wk[0].d)v=wk[0].v;
+        else if(dd>=endL)v=wk[wk.length-1].v;
         else{
-          while(k<wk.length-2&&dd>=wk[k+1].d){k++;}
-          var t=diff(dd,wk[k].d)/diff(wk[k+1].d,wk[k].d);
-          v=wk[k].v+(wk[k+1].v-wk[k].v)*t;
+          while(k<wk.length-2&&dd>=wk[k+1].d)k++;
+          var t=diff(dd,wk[k].d)/diff(wk[k+1].d,wk[k].d);v=wk[k].v+(wk[k+1].v-wk[k].v)*t;
         }
         L3.push(v);if(v>mx)mx=v;
       });
-      var top=Math.max(SC.tot,mx),mag=Math.pow(10,Math.floor(Math.log(top)/Math.LN10)),step=mag/2;
-      if(top/step>10)step=mag;
+      var top=Math.max(SC.tot,mx),mag=Math.pow(10,Math.floor(Math.log(top)/Math.LN10)),step=mag/2;if(top/step>10)step=mag;
       return {days:days,A:A,P:P,L3:L3,tot:SC.tot,l3tot:wk[wk.length-1].v,l3weeks:wk.length,step:step,ymax:Math.ceil(top/step)*step,ci:SC.ci,cut:SC.cut};
     })();
-  }catch(err3){
-    window.LSP_SC3_ERR=String(err3&&err3.message?err3.message:err3);
-  }
+  }catch(err3){window.LSP_SC3_ERR=String(err3&&err3.message?err3.message:err3);}
   var L3COLS={"Unit 50-1":1,"Unit 51-1":2,"Unit 51-2":3,"Unit 50-2":4,"Unit 18":5,"Unit 72-1":6,"Unit 72-2":7,"Unit 72-3":8,"Unit 72-4":9,"TANK A":10,"TANK B":11,"BOG":12,"FLARE":13};
   var L3DATES=L3_ROWS.map(function(r){var p=r[0].split('-');return new Date(+p[0],+p[1]-1,+p[2]);});
-  function l3Pts(u){
-    var c=L3COLS[u];
-    if(!c)return null;
-    return L3_ROWS.map(function(r,i){return {d:L3DATES[i],v:r[c]};});
-  }
+  function l3Pts(u){var c=L3COLS[u];if(!c)return null;return L3_ROWS.map(function(r,i){return {d:L3DATES[i],v:r[c]};});}
   function l3Val(pts,d){
-    var n=pts.length,k;
-    if(d<=pts[0].d)return pts[0].v;
-    if(d>=pts[n-1].d)return pts[n-1].v;
+    var n=pts.length,k;if(d<=pts[0].d)return pts[0].v;if(d>=pts[n-1].d)return pts[n-1].v;
     for(k=0;k<n-2&&d>=pts[k+1].d;k++){}
-    var t=diff(d,pts[k].d)/diff(pts[k+1].d,pts[k].d);
-    return pts[k].v+(pts[k+1].v-pts[k].v)*t;
+    var t=diff(d,pts[k].d)/diff(pts[k+1].d,pts[k].d);return pts[k].v+(pts[k+1].v-pts[k].v)*t;
   }
   function l3Span(pts){
     var n=pts.length,fin=pts[n-1].v,a=-1,b=n-1,i;
-    for(i=0;i<n;i++){if(pts[i].v>0){a=i;break;}}
-    if(a<0)return null;
+    for(i=0;i<n;i++){if(pts[i].v>0){a=i;break;}}if(a<0)return null;
     for(i=0;i<n;i++){if(pts[i].v>=fin-0.5){b=i;break;}}
     return {s:pts[Math.max(a-1,0)].d,e:pts[b].d};
   }
   var boxes={};
-  function stagedBox(i){
-    var col=i<7?0:1,row=i%7;
-    return {x:0.012+col*0.155,y:0.03+row*0.082,w:0.145,h:0.06,r:0,staged:true};
-  }
+  function stagedBox(i){var col=i<7?0:1,row=i%7;return {x:0.012+col*0.155,y:0.03+row*0.082,w:0.145,h:0.06,r:0,staged:true};}
   function initStaged(){boxes={};info.forEach(function(x,i){boxes[x.u]=stagedBox(i);});}
   function fixedBoxes(){
-    boxes={};
-    info.forEach(function(x,i){
-      var f=FIXED[x.u];
-      boxes[x.u]=f?{x:f.x,y:f.y,w:f.w,h:f.h,r:f.r,staged:false}:stagedBox(i);
+    boxes={};info.forEach(function(x,i){
+      var f=FIXED[x.u];boxes[x.u]=f?{x:f.x,y:f.y,w:f.w,h:f.h,r:f.r,staged:false}:stagedBox(i);
     });
   }
   function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(boxes));}catch(e){}}
@@ -385,55 +316,37 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
     try{
       var ib=window.LSP_INIT_BOXES,okb={};
       info.forEach(function(x,i){
-        var b=ib[x.u];
-        okb[x.u]=b?{x:+b.x,y:+b.y,w:+b.w,h:+b.h,r:+(b.r||0),staged:!!b.staged}:stagedBox(i);
-      });
-      boxes=okb;
+        var b=ib[x.u];okb[x.u]=b?{x:+b.x,y:+b.y,w:+b.w,h:+b.h,r:+(b.r||0),staged:!!b.staged}:stagedBox(i);
+      });boxes=okb;
     }catch(e){}
   }
-  var W=1024,H=730,pickedFile=null;
-  var mapCache,pendingExport=false;
+  var W=1024,H=730,pickedFile=null,mapCache,pendingExport=false;
   var stage=document.getElementById('stage'),img=document.getElementById('mapimg'),svg=document.getElementById('ov');
   function setDims(w,h){W=w;H=h;stage.style.aspectRatio=w+'/'+h;svg.setAttribute('viewBox','0 0 '+w+' '+h);}
   img.onload=function(){
-    if(img.naturalWidth){setDims(img.naturalWidth,img.naturalHeight);}
-    document.getElementById('imgfail').style.display='none';
-    drawMap();
-    mapCache=undefined;
+    if(img.naturalWidth)setDims(img.naturalWidth,img.naturalHeight);
+    document.getElementById('imgfail').style.display='none';drawMap();mapCache=undefined;
     mapBytes().then(function(m){mapCache=m;});
   };
-  img.onerror=function(){
-    document.getElementById('imgfail').style.display='block';
-    if(!pickedFile){mapCache=null;}
-    drawMap();
-  };
+  img.onerror=function(){document.getElementById('imgfail').style.display='block';if(!pickedFile)mapCache=null;drawMap();};
   document.getElementById('bPick').onclick=function(){document.getElementById('fi').click();};
   document.getElementById('fi').onchange=function(){
-    var f=this.files&&this.files[0]; if(!f)return;
-    pickedFile=f;
-    mapCache=undefined;
-    img.src=URL.createObjectURL(f);
-    this.value='';
-    if(pendingExport){
-      var kind=pendingExport;pendingExport=false;
-      if(kind==='html'){runHtmlExport();}else{runExport();}
-    }
+    var f=this.files&&this.files[0];if(!f)return;pickedFile=f;mapCache=undefined;img.src=URL.createObjectURL(f);this.value='';
+    if(pendingExport){var kind=pendingExport;pendingExport=false;if(kind==='html')runHtmlExport();else runExport();}
   };
   var sel=null,edit=false,sub='draw',drawU=info[0].u,editSel=null,tmp=null,drag=null,drawAng=0;
   function scaleNow(){var cw=stage.clientWidth||600;return W/cw;}
   function drawMap(){
     var sc=scaleNow(),h='';
     info.forEach(function(x){
-      var b=boxes[x.u]; if(!b)return;
+      var b=boxes[x.u];if(!b)return;
       var rx=b.x*W,ry=b.y*H,rw=b.w*W,rh=b.h*H,col=colorOf(x),isSel=(sel===x.u),isEd=(edit&&editSel===x.u);
       var cx=rx+rw/2,cy=ry+rh/2,rot=b.r||0;
       var fill=b.staged?'#ffffff':col,fo=b.staged?0.78:0.42;
-      var stroke=isSel||isEd?'#111':(b.staged?'#e07b00':col);
-      var sw=(isSel||isEd?4:2.5)*sc;
+      var stroke=isSel||isEd?'#111':(b.staged?'#e07b00':col),sw=(isSel||isEd?4:2.5)*sc;
       var dash=(b.staged||edit)?(' stroke-dasharray="'+(6*sc)+' '+(4*sc)+'"'):'';
       var tip=x.u+(x.act>0?' | Actual '+fmt(x.actPct,1)+'% | Plan '+fmt(x.planPct,1)+'%':(x.notDue?' | Plan start date not reached':' | Welding not started'));
-      h+='<g class="area" data-u="'+x.u+'">';
-      h+='<g transform="rotate('+rot+' '+cx+' '+cy+')">';
+      h+='<g class="area" data-u="'+x.u+'"><g transform="rotate('+rot+' '+cx+' '+cy+')">';
       h+='<rect data-b="'+x.u+'" x="'+rx+'" y="'+ry+'" width="'+rw+'" height="'+rh+'" rx="'+(4*sc)+'" fill="'+fill+'" fill-opacity="'+fo+'" stroke="'+stroke+'" stroke-width="'+sw+'"'+dash+'><title>'+tip+'</title></rect>';
       if(edit&&sub==='move'&&isEd){
         var hs=12*sc,ro=24*sc;
@@ -441,102 +354,68 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
         h+='<line x1="'+cx+'" y1="'+ry+'" x2="'+cx+'" y2="'+(ry-ro)+'" stroke="#0b8a8a" stroke-width="'+(2*sc)+'" style="pointer-events:none"/>';
         h+='<circle data-r="'+x.u+'" cx="'+cx+'" cy="'+(ry-ro)+'" r="'+(7.5*sc)+'" fill="#0b8a8a" stroke="#fff" stroke-width="'+(1.5*sc)+'" style="cursor:grab"/>';
       }
-      h+='</g>';
-      var two=(rh>=36*sc),fs=13*sc;
-      var pct=pctLabel(x);
+      h+='</g>';var two=(rh>=36*sc),fs=13*sc,pct=pctLabel(x);
       h+='<text x="'+cx+'" y="'+(two?cy-2*sc:cy+4.5*sc)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#111" stroke="#fff" stroke-width="'+(3*sc)+'" paint-order="stroke" stroke-linejoin="round">'+x.u+'</text>';
-      if(two){h+='<text x="'+cx+'" y="'+(cy+13*sc)+'" text-anchor="middle" font-size="'+(11*sc)+'" fill="#111" stroke="#fff" stroke-width="'+(3*sc)+'" paint-order="stroke" stroke-linejoin="round">'+pct+'</text>';}
+      if(two)h+='<text x="'+cx+'" y="'+(cy+13*sc)+'" text-anchor="middle" font-size="'+(11*sc)+'" fill="#111" stroke="#fff" stroke-width="'+(3*sc)+'" paint-order="stroke" stroke-linejoin="round">'+pct+'</text>';
       h+='</g>';
     });
     if(tmp){
       var tcx=(tmp.x+tmp.w/2)*W,tcy=(tmp.y+tmp.h/2)*H;
       h+='<rect transform="rotate('+tmp.r+' '+tcx+' '+tcy+')" x="'+(tmp.x*W)+'" y="'+(tmp.y*H)+'" width="'+(tmp.w*W)+'" height="'+(tmp.h*H)+'" fill="#0b8a8a" fill-opacity="0.25" stroke="#0b8a8a" stroke-width="'+(2.5*sc)+'" stroke-dasharray="'+(6*sc)+' '+(4*sc)+'"/>';
-    }
-    svg.innerHTML=h;
+    }svg.innerHTML=h;
   }
   function placedCount(){var n=0;info.forEach(function(x){if(boxes[x.u]&&!boxes[x.u].staged)n++;});return n;}
   function drawChips(){
     var c=document.getElementById('chips'),h='';
     info.forEach(function(x){
-      var un=!boxes[x.u]||boxes[x.u].staged;
-      var cls='chip'+(sel===x.u?' on':'')+(un&&sel!==x.u?' un':'');
+      var un=!boxes[x.u]||boxes[x.u].staged,cls='chip'+(sel===x.u?' on':'')+(un&&sel!==x.u?' un':'');
       h+='<span class="'+cls+'" data-u="'+x.u+'" title="'+(un?'Frame not placed on the plan yet':'Frame placed')+'">'+x.u+(un?' ○':'')+'</span>';
     });
-    c.innerHTML=h;
-    c.querySelectorAll('.chip').forEach(function(e){e.onclick=function(){pick(e.getAttribute('data-u'));};});
+    c.innerHTML=h;c.querySelectorAll('.chip').forEach(function(e){e.onclick=function(){pick(e.getAttribute('data-u'));};});
     document.getElementById('cnt').textContent='Frames placed '+placedCount()+' / '+info.length+' areas';
     document.getElementById('stageWarn').style.display=placedCount()===info.length?'none':'block';
   }
   function fillSelect(){
     var s=document.getElementById('selArea'),h='';
-    info.forEach(function(x){
-      var ok=boxes[x.u]&&!boxes[x.u].staged;
-      h+='<option value="'+x.u+'"'+(x.u===drawU?' selected':'')+'>'+(ok?'✓ ':'○ ')+x.u+'</option>';
-    });
-    s.innerHTML=h;
+    info.forEach(function(x){var ok=boxes[x.u]&&!boxes[x.u].staged;h+='<option value="'+x.u+'"'+(x.u===drawU?' selected':'')+'>'+(ok?'✓ ':'○ ')+x.u+'</option>';});s.innerHTML=h;
   }
   function exportText(){
     var o={image:{w:W,h:H},areas:{}};
-    info.forEach(function(x){
-      var b=boxes[x.u];
-      if(b&&!b.staged){o.areas[x.u]={x:+b.x.toFixed(4),y:+b.y.toFixed(4),w:+b.w.toFixed(4),h:+b.h.toFixed(4),r:+(b.r||0).toFixed(1)};}
-    });
+    info.forEach(function(x){var b=boxes[x.u];if(b&&!b.staged)o.areas[x.u]={x:+b.x.toFixed(4),y:+b.y.toFixed(4),w:+b.w.toFixed(4),h:+b.h.toFixed(4),r:+(b.r||0).toFixed(1)};});
     document.getElementById('jtxt').value=JSON.stringify(o,null,1);
   }
   function syncAng(){
     var lab=document.getElementById('angLab'),v;
     if(sub==='move'&&editSel&&boxes[editSel]){v=boxes[editSel].r||0;lab.innerHTML='<b>Rotation of '+editSel+' (°)</b>';}
     else{v=drawAng;lab.innerHTML='<b>Angle of the frame to draw (°)</b>';}
-    document.getElementById('angIn').value=v;
-    document.getElementById('angRg').value=v;
+    document.getElementById('angIn').value=v;document.getElementById('angRg').value=v;
   }
   function hintText(){
     var e=document.getElementById('editHint');
-    if(sub==='draw'){e.innerHTML='Drawing the frame of <b>'+drawU+'</b> at angle <b>'+drawAng+'°</b>: drag from one corner of the area to the opposite corner (set the angle first with the controls above).';}
-    else{e.innerHTML='Drag a frame = move | square handle at bottom-right = resize | round handle above the frame = rotate (hold Shift = 15° steps). Selected frame: <b>'+(editSel||'none')+'</b>';}
+    if(sub==='draw')e.innerHTML='Drawing the frame of <b>'+drawU+'</b> at angle <b>'+drawAng+'°</b>: drag from one corner of the area to the opposite corner (set the angle first with the controls above).';
+    else e.innerHTML='Drag a frame = move | square handle at bottom-right = resize | round handle above the frame = rotate (hold Shift = 15° steps). Selected frame: <b>'+(editSel||'none')+'</b>';
   }
   function refreshAll(){drawMap();drawChips();fillSelect();exportText();hintText();syncAng();}
   function setSub(m){
-    sub=m;
-    document.getElementById('bDraw').classList.toggle('on',m==='draw');
-    document.getElementById('bMove').classList.toggle('on',m==='move');
-    stage.classList.toggle('draw',edit&&m==='draw');
-    stage.classList.toggle('move',edit&&m==='move');
-    refreshAll();
+    sub=m;document.getElementById('bDraw').classList.toggle('on',m==='draw');document.getElementById('bMove').classList.toggle('on',m==='move');
+    stage.classList.toggle('draw',edit&&m==='draw');stage.classList.toggle('move',edit&&m==='move');refreshAll();
   }
   document.getElementById('bEdit').onclick=function(){
-    edit=!edit;
-    this.classList.toggle('on',edit);
-    this.textContent=edit?'Close Draw Area Mode':'Draw Area Mode';
-    document.getElementById('editbar').classList.toggle('show',edit);
-    stage.classList.toggle('edit',edit);
-    if(edit&&sel){drawU=sel;}
-    setSub(sub);
+    edit=!edit;this.classList.toggle('on',edit);this.textContent=edit?'Close Draw Area Mode':'Draw Area Mode';
+    document.getElementById('editbar').classList.toggle('show',edit);stage.classList.toggle('edit',edit);if(edit&&sel)drawU=sel;setSub(sub);
   };
   document.getElementById('bDraw').onclick=function(){setSub('draw');};
   document.getElementById('bMove').onclick=function(){setSub('move');};
   document.getElementById('selArea').onchange=function(){drawU=this.value;editSel=boxes[drawU]?drawU:null;hintText();syncAng();drawMap();};
-  document.getElementById('bDel').onclick=function(){
-    var u=(sub==='move'&&editSel)?editSel:drawU;
-    delete boxes[u];save();refreshAll();
-  };
+  document.getElementById('bDel').onclick=function(){var u=(sub==='move'&&editSel)?editSel:drawU;delete boxes[u];save();refreshAll();};
   var resetArm=null;
   document.getElementById('bReset').onclick=function(){
-    var b=this;
-    if(!resetArm){
-      b.textContent='Press again to confirm';
-      resetArm=setTimeout(function(){resetArm=null;b.textContent='Clear all';},3000);
-      return;
-    }
-    clearTimeout(resetArm);resetArm=null;b.textContent='Clear all';
-    initStaged();editSel=null;save();refreshAll();
+    var b=this;if(!resetArm){b.textContent='Press again to confirm';resetArm=setTimeout(function(){resetArm=null;b.textContent='Clear all';},3000);return;}
+    clearTimeout(resetArm);resetArm=null;b.textContent='Clear all';initStaged();editSel=null;save();refreshAll();
   };
   function applyAng(v){
-    if(!isFinite(v))return;
-    v=normAng(v);
-    if(sub==='move'&&editSel&&boxes[editSel]){boxes[editSel].r=v;boxes[editSel].staged=false;save();}
-    else{drawAng=v;}
-    refreshAll();
+    if(!isFinite(v))return;v=normAng(v);
+    if(sub==='move'&&editSel&&boxes[editSel]){boxes[editSel].r=v;boxes[editSel].staged=false;save();}else drawAng=v;refreshAll();
   }
   function curAng(){return (sub==='move'&&editSel&&boxes[editSel])?(boxes[editSel].r||0):drawAng;}
   document.getElementById('angRg').oninput=function(){applyAng(parseFloat(this.value));};
@@ -548,7 +427,7 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
     var t=document.getElementById('jtxt'),m=document.getElementById('jmsg');
     function done(ok){m.textContent=ok?'Copied':'Copy failed, select the text and press Ctrl+C';setTimeout(function(){m.textContent='';},3000);}
     try{
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){done(true);},function(){t.select();done(document.execCommand('copy'));});}
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(function(){done(true);},function(){t.select();done(document.execCommand('copy'));});
       else{t.select();done(document.execCommand('copy'));}
     }catch(e){try{t.select();done(document.execCommand('copy'));}catch(e2){done(false);}}
   };
@@ -561,95 +440,61 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
         if(byName[u]&&b&&isFinite(b.x)&&isFinite(b.y)&&isFinite(b.w)&&isFinite(b.h)){
           boxes[u]={x:clamp(+b.x,0,1),y:clamp(+b.y,0,1),w:clamp(+b.w,0.005,1),h:clamp(+b.h,0.005,1),r:isFinite(b.r)?normAng(+b.r):0,staged:false};n++;
         }
-      });
-      save();refreshAll();m.textContent='Imported '+n+' areas';
-    }catch(e){m.textContent='Invalid JSON text';}
-    setTimeout(function(){m.textContent='';},3500);
+      });save();refreshAll();m.textContent='Imported '+n+' areas';
+    }catch(e){m.textContent='Invalid JSON text';}setTimeout(function(){m.textContent='';},3500);
   };
   function ptr(e){var r=svg.getBoundingClientRect();return {x:clamp((e.clientX-r.left)/r.width,0,1),y:clamp((e.clientY-r.top)/r.height,0,1)};}
   svg.addEventListener('pointerdown',function(e){
-    if(!edit)return;
-    var p=ptr(e),t=e.target;
-    if(sub==='draw'){
-      drag={m:'draw',u:drawU,x0:p.x,y0:p.y,ang:drawAng};
-      tmp={x:p.x,y:p.y,w:0,h:0,r:drawAng};
-    }else{
+    if(!edit)return;var p=ptr(e),t=e.target;
+    if(sub==='draw'){drag={m:'draw',u:drawU,x0:p.x,y0:p.y,ang:drawAng};tmp={x:p.x,y:p.y,w:0,h:0,r:drawAng};}
+    else{
       var gu=t.getAttribute&&t.getAttribute('data-r'),hu=t.getAttribute&&t.getAttribute('data-h'),bu=t.getAttribute&&t.getAttribute('data-b'),b,a,cx,cy;
       if(gu){drag={m:'rotate',u:gu};editSel=gu;}
       else if(hu){
-        b=boxes[hu];a=(b.r||0)*Math.PI/180;
-        cx=(b.x+b.w/2)*W;cy=(b.y+b.h/2)*H;
+        b=boxes[hu];a=(b.r||0)*Math.PI/180;cx=(b.x+b.w/2)*W;cy=(b.y+b.h/2)*H;
         var wpx=b.w*W,hpx=b.h*H;
-        drag={m:'resize',u:hu,a:a,tlx:cx-wpx/2*Math.cos(a)+hpx/2*Math.sin(a),tly:cy-wpx/2*Math.sin(a)-hpx/2*Math.cos(a)};
-        editSel=hu;
-      }
-      else if(bu){b=boxes[bu];drag={m:'move',u:bu,ox:p.x-(b.x+b.w/2),oy:p.y-(b.y+b.h/2)};editSel=bu;}
+        drag={m:'resize',u:hu,a:a,tlx:cx-wpx/2*Math.cos(a)+hpx/2*Math.sin(a),tly:cy-wpx/2*Math.sin(a)-hpx/2*Math.cos(a)};editSel=hu;
+      }else if(bu){b=boxes[bu];drag={m:'move',u:bu,ox:p.x-(b.x+b.w/2),oy:p.y-(b.y+b.h/2)};editSel=bu;}
       else{editSel=null;hintText();syncAng();drawMap();return;}
       sel=drag.u;drawU=drag.u;fillSelect();drawChips();panelFor(sel);hintText();syncAng();
     }
-    try{svg.setPointerCapture(e.pointerId);}catch(_){}
-    e.preventDefault();
+    try{svg.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();
   });
   svg.addEventListener('pointermove',function(e){
-    if(!drag)return;
-    var p=ptr(e),b,px=p.x*W,py=p.y*H;
+    if(!drag)return;var p=ptr(e),b,px=p.x*W,py=p.y*H;
     if(drag.m==='draw'){
-      var a=drag.ang*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);
-      var dx=(p.x-drag.x0)*W,dy=(p.y-drag.y0)*H;
-      var lx=Math.abs(dx*ca+dy*sa),ly=Math.abs(-dx*sa+dy*ca);
-      var mx=(drag.x0*W+px)/2,my=(drag.y0*H+py)/2;
+      var a=drag.ang*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),dx=(p.x-drag.x0)*W,dy=(p.y-drag.y0)*H;
+      var lx=Math.abs(dx*ca+dy*sa),ly=Math.abs(-dx*sa+dy*ca),mx=(drag.x0*W+px)/2,my=(drag.y0*H+py)/2;
       tmp={x:(mx-lx/2)/W,y:(my-ly/2)/H,w:lx/W,h:ly/H,r:drag.ang};
     }else if(drag.m==='move'){
-      b=boxes[drag.u];
-      var ncx=clamp(p.x-drag.ox,0,1),ncy=clamp(p.y-drag.oy,0,1);
-      b.x=ncx-b.w/2;b.y=ncy-b.h/2;b.staged=false;
+      b=boxes[drag.u];var ncx=clamp(p.x-drag.ox,0,1),ncy=clamp(p.y-drag.oy,0,1);b.x=ncx-b.w/2;b.y=ncy-b.h/2;b.staged=false;
     }else if(drag.m==='resize'){
-      b=boxes[drag.u];
-      var ca2=Math.cos(drag.a),sa2=Math.sin(drag.a);
-      var vx=px-drag.tlx,vy=py-drag.tly;
+      b=boxes[drag.u];var ca2=Math.cos(drag.a),sa2=Math.sin(drag.a),vx=px-drag.tlx,vy=py-drag.tly;
       var nw=Math.max(vx*ca2+vy*sa2,0.01*W),nh=Math.max(-vx*sa2+vy*ca2,0.01*H);
       var ncx2=drag.tlx+nw/2*ca2-nh/2*sa2,ncy2=drag.tly+nw/2*sa2+nh/2*ca2;
       b.w=nw/W;b.h=nh/H;b.x=ncx2/W-b.w/2;b.y=ncy2/H-b.h/2;b.staged=false;
     }else if(drag.m==='rotate'){
-      b=boxes[drag.u];
-      var cx=(b.x+b.w/2)*W,cy=(b.y+b.h/2)*H;
-      var deg=Math.atan2(py-cy,px-cx)*180/Math.PI+90;
-      if(e.shiftKey){deg=Math.round(deg/15)*15;}
-      b.r=normAng(deg);b.staged=false;
-      syncAng();
-    }
-    drawMap();
+      b=boxes[drag.u];var cx=(b.x+b.w/2)*W,cy=(b.y+b.h/2)*H,deg=Math.atan2(py-cy,px-cx)*180/Math.PI+90;
+      if(e.shiftKey)deg=Math.round(deg/15)*15;b.r=normAng(deg);b.staged=false;syncAng();
+    }drawMap();
   });
   function endDrag(e){
     if(!drag)return;
     if(drag.m==='draw'&&tmp&&tmp.w*W>8&&tmp.h*H>8){
-      boxes[drag.u]={x:tmp.x,y:tmp.y,w:tmp.w,h:tmp.h,r:drag.ang,staged:false};
-      editSel=drag.u;sel=drag.u;
+      boxes[drag.u]={x:tmp.x,y:tmp.y,w:tmp.w,h:tmp.h,r:drag.ang,staged:false};editSel=drag.u;sel=drag.u;
       var nxt=null,idx=info.findIndex(function(z){return z.u===drag.u;});
       for(var i=0;i<info.length;i++){var k=info[(idx+1+i)%info.length].u;if(!boxes[k]||boxes[k].staged){nxt=k;break;}}
-      if(nxt){drawU=nxt;}
-      panelFor(sel);
-    }
-    tmp=null;drag=null;save();refreshAll();
+      if(nxt)drawU=nxt;panelFor(sel);
+    }tmp=null;drag=null;save();refreshAll();
   }
-  svg.addEventListener('pointerup',endDrag);
-  svg.addEventListener('pointercancel',endDrag);
-  svg.addEventListener('click',function(e){
-    if(edit)return;
-    var g=e.target.closest?e.target.closest('g.area'):null;
-    if(g){pick(g.getAttribute('data-u'));}
-  });
+  svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
+  svg.addEventListener('click',function(e){if(edit)return;var g=e.target.closest?e.target.closest('g.area'):null;if(g)pick(g.getAttribute('data-u'));});
   var chart=null;
-  function pick(u){
-    if(edit){sel=u;drawU=u;editSel=boxes[u]?u:null;}
-    else{sel=(sel===u)?null:u;}
-    refreshAll();panelFor(sel);
-  }
-  function panelFor(u){if(u){detail(byName[u]);}else{overall();}}
+  function pick(u){if(edit){sel=u;drawU=u;editSel=boxes[u]?u:null;}else sel=(sel===u)?null:u;refreshAll();panelFor(sel);}
+  function panelFor(u){if(u)detail(byName[u]);else overall();}
   function overall(){
     if(chart){chart.destroy();chart=null;}
-    var tot=0,act=0,pl=0,w=0;
-    info.forEach(function(x){tot+=x.tot;act+=x.act;pl+=x.planCut;w+=x.nw;});
+    var tot=0,act=0,pl=0,w=0;info.forEach(function(x){tot+=x.tot;act+=x.act;pl+=x.planCut;w+=x.nw;});
     var h='<h2>All areas overview</h2><div class="kpis">'+
       '<div class="kpi"><b>'+fmt(tot,0)+'</b><span>Total DI (incl. manual values)</span></div>'+
       '<div class="kpi"><b>'+fmt(act,1)+'</b><span>Actual DI ('+fmt(act/tot*100,1)+'%)</span></div>'+
@@ -658,11 +503,8 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
       '<div class="kpi"><b>'+fmt(w,0)+'</b><span>Welds with Welding date</span></div></div>';
     h+='<div class="hint">Click an area on the plan, or a chip under the plan, to see its details</div>';
     h+='<table class="tbl"><tr><th>Area</th><th>Actual DI</th><th>Actual %</th><th>Plan %</th><th>Var. (pp)</th></tr>';
-    info.forEach(function(x){
-      h+='<tr><td>'+x.u+'</td><td>'+fmt(x.act,2)+'</td><td>'+fmt(x.actPct,1)+'%</td><td>'+fmt(x.planPct,1)+'%</td><td class="'+(x.vr<0?'neg':'pos')+'">'+(x.vr>=0?'+':'')+fmt(x.vr,1)+'</td></tr>';
-    });
-    h+='</table>';
-    document.getElementById('panel').innerHTML=h;
+    info.forEach(function(x){h+='<tr><td>'+x.u+'</td><td>'+fmt(x.act,2)+'</td><td>'+fmt(x.actPct,1)+'%</td><td>'+fmt(x.planPct,1)+'%</td><td class="'+(x.vr<0?'neg':'pos')+'">'+(x.vr>=0?'+':'')+fmt(x.vr,1)+'</td></tr>';});
+    h+='</table>';document.getElementById('panel').innerHTML=h;
   }
   function detail(x){
     var vcls=x.act<=0?'':(x.vr<0?'bad':'good');
@@ -684,40 +526,30 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
       '<tr><td>Days with weld</td><td>'+(x.first?x.wdays:'-')+'</td></tr>'+
       '<tr><td>Actual avg DI/day (calendar days)</td><td>'+(x.avg===null?'-':fmt(x.avg,2))+'</td></tr>'+
       '<tr><td>Forecast finish (by average)</td><td>'+(x.fin?fdt(x.fin)+' ('+(x.varDays>0?'+':'')+x.varDays+' days vs plan)':'-')+'</td></tr></table>';
-    if(few){h+='<div class="hint" style="color:#8a5a00">Only '+x.wdays+' day(s) of weld data: the average and forecast are uncertain</div>';}
-    if(x.act<=0){
-      h+='<div class="hint">'+(x.notDue?'Plan start date not reached yet':'Plan start date reached but no weld yet')+'</div>';
-    }else{
-      h+='<div class="chartbox"><canvas id="cv"></canvas></div><table class="tbl" id="l7"></table>';
-    }
+    if(few)h+='<div class="hint" style="color:#8a5a00">Only '+x.wdays+' day(s) of weld data: the average and forecast are uncertain</div>';
+    if(x.act<=0)h+='<div class="hint">'+(x.notDue?'Plan start date not reached yet':'Plan start date reached but no weld yet')+'</div>';
+    else h+='<div class="chartbox"><canvas id="cv"></canvas></div><table class="tbl" id="l7"></table>';
     document.getElementById('panel').innerHTML=h;
-    if(chart){chart.destroy();chart=null;}
-    if(x.act>0){drawChart(x);drawL7(x);}
+    if(chart){chart.destroy();chart=null;}if(x.act>0){drawChart(x);drawL7(x);}
   }
   function drawChart(x){
     if(typeof Chart==='undefined')return;
-    var l3=l3Pts(x.u),sp=l3?l3Span(l3):null;
-    var start=x.first<x.s?x.first:x.s,end=x.f;
-    if(sp&&sp.s<start)start=sp.s;
-    if(sp&&sp.e>end)end=sp.e;
-    var labels=[],cumA=[],cumP=[],cumL=[],daily=[],c=0,map={};
-    x.rows.forEach(function(r){map[+r.d]=r.v;});
+    var l3=l3Pts(x.u),sp=l3?l3Span(l3):null,start=x.first<x.s?x.first:x.s,end=x.f;
+    if(sp&&sp.s<start)start=sp.s;if(sp&&sp.e>end)end=sp.e;
+    var labels=[],cumA=[],cumP=[],cumL=[],daily=[],c=0,map={};x.rows.forEach(function(r){map[+r.d]=r.v;});
     for(var d=new Date(start);d<=end;d=addD(d,1)){
-      labels.push(d.getDate()+' '+MON[d.getMonth()]);
-      var v=map[+d]||0;
+      labels.push(d.getDate()+' '+MON[d.getMonth()]);var v=map[+d]||0;
       if(d<=CUT){c+=v;cumA.push(c);daily.push(v);}else{cumA.push(null);daily.push(null);}
-      cumP.push(x.rate*Math.min(Math.max(diff(d,x.s)+1,0),x.nd));
-      if(l3){cumL.push(l3Val(l3,d));}
+      cumP.push(x.rate*Math.min(Math.max(diff(d,x.s)+1,0),x.nd));if(l3)cumL.push(l3Val(l3,d));
     }
     var sets=[
       {type:'line',label:'Actual (cum.)',data:cumA,borderColor:'#0b8a8a',backgroundColor:'#0b8a8a',borderWidth:2.5,pointRadius:0,tension:.15,yAxisID:'y'},
       {type:'line',label:'Plan (cum.)',data:cumP,borderColor:'#e07b00',backgroundColor:'#e07b00',borderWidth:2,borderDash:[6,4],pointRadius:0,yAxisID:'y'}
     ];
-    if(l3){sets.push({type:'line',label:'L3 plan (cum.)',data:cumL,borderColor:'#7b1fa2',backgroundColor:'#7b1fa2',borderWidth:2,borderDash:[9,3,2,3],pointRadius:0,yAxisID:'y'});}
+    if(l3)sets.push({type:'line',label:'L3 plan (cum.)',data:cumL,borderColor:'#7b1fa2',backgroundColor:'#7b1fa2',borderWidth:2,borderDash:[9,3,2,3],pointRadius:0,yAxisID:'y'});
     sets.push({type:'bar',label:'Actual DI/day',data:daily,backgroundColor:'rgba(11,138,138,.35)',yAxisID:'y2'});
     chart=new Chart(document.getElementById('cv').getContext('2d'),{
-      type:'bar',
-      data:{labels:labels,datasets:sets},
+      type:'bar',data:{labels:labels,datasets:sets},
       options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
         plugins:{legend:{position:'bottom',labels:{boxWidth:18,font:{size:11}}}},
         scales:{x:{ticks:{maxTicksLimit:10,maxRotation:0},grid:{display:false}},
@@ -728,125 +560,104 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
   function drawL7(x){
     var map={};x.rows.forEach(function(r){map[+r.d]=r.v;});
     var h='<tr><th>Last 7 days</th>',r='<tr><td>Actual DI</td>',t=0;
-    for(var k=6;k>=0;k--){
-      var d=addD(CUT,-k),v=map[+d]||0;t+=v;
-      h+='<th>'+d.getDate()+' '+MON[d.getMonth()]+'</th>';
-      r+='<td class="'+(v?'':'mut')+'">'+(v?fmt(v,2):'-')+'</td>';
-    }
-    h+='<th>Total</th></tr>';r+='<td><b>'+fmt(t,2)+'</b></td></tr>';
-    document.getElementById('l7').innerHTML=h+r;
+    for(var k=6;k>=0;k--){var d=addD(CUT,-k),v=map[+d]||0;t+=v;h+='<th>'+d.getDate()+' '+MON[d.getMonth()]+'</th>';r+='<td class="'+(v?'':'mut')+'">'+(v?fmt(v,2):'-')+'</td>';}
+    h+='<th>Total</th></tr>';r+='<td><b>'+fmt(t,2)+'</b></td></tr>';document.getElementById('l7').innerHTML=h+r;
   }
-  // Updated checks and comparison notes; core calculation functions unchanged.
   function checks(){
     var sumA=0,sumW=0,sumT=0,bad=[];
-    info.forEach(function(x){
-      sumA+=x.act;sumW+=x.nw;sumT+=x.tot;
-      if(x.f<x.s)bad.push(x.u);
-    });
+    info.forEach(function(x){sumA+=x.act;sumW+=x.nw;sumT+=x.tot;if(x.f<x.s)bad.push(x.u);});
     function row(ok,t){return '<span class="'+(ok?'pos':'neg')+'">'+(ok?'✓':'✗')+'</span> '+t+'<br>';}
     var h='';
-    h+=row(Math.abs(sumA-10146.75)<0.005,'Total Actual DI = <b>'+fmt(sumA,2)+'</b> (Excel file (15): 10,146.75)');
-    h+=row(sumW===1243,'Weld count = <b>'+sumW+'</b> qualifying rows with valid Welding dates (Excel file (15): 1,243)');
-    h+=row(CUT.getFullYear()===2026&&CUT.getMonth()===11&&CUT.getDate()===17,'Cut-off = <b>'+fdt(CUT)+'</b>, latest qualifying Welding date in file (15)');
+    h+=row(Math.abs(sumA-10618.5)<0.005,'Total Actual DI = <b>'+fmt(sumA,2)+'</b> (Excel file (16): 10,618.50)');
+    h+=row(sumW===1308,'Weld count = <b>'+sumW+'</b> qualifying dated rows (Excel file (16): 1,308)');
+    h+=row(CUT.getFullYear()===2026&&CUT.getMonth()===11&&CUT.getDate()===20,'Cut-off = <b>'+fdt(CUT)+'</b>, latest qualifying Welding date');
     h+=row(bad.length===0,'Plan finish is not before plan start in every area'+(bad.length?' (wrong in: '+bad.join(', ')+')':''));
-    h+=row(info.length===13,'Number of dashboard areas = '+info.length+'; original list retained');
-    h+=row(byName['TANK A'].act===538&&byName['TANK A'].nw===58,'TANK A Actual = '+fmt(byName['TANK A'].act,2)+' DI / '+byName['TANK A'].nw+' welds; manual Total DI 7,425 retained');
+    h+=row(info.length===13,'Original 13-area list retained');
+    h+=row(byName['TANK A'].act===753&&byName['TANK A'].nw===92,'TANK A Actual = 753 DI / 92 welds; manual Total DI 7,425 unchanged');
+    h+=row(byName['TANK B'].act===4&&byName['TANK B'].nw===1,'TANK B Actual = 4 DI / 1 weld, 26 Nov; now counted per file (16), subject to duplicate-code review');
 
     var EXPECT={
-      "Unit 50-1":[1756.25,169],"Unit 50-2":[1088,138],
-      "Unit 51-1":[208.25,46],"Unit 51-2":[1417.5,158],
-      "Unit 18":[764.75,136],"Unit 72-1":[1710,95],
-      "Unit 72-2":[104,11],"Unit 72-3":[252,14],
-      "Unit 72-4":[1065,207],"FLARE":[1243,211],
-      "TANK A":[538,58],"TANK B":[0,0],"BOG":[0,0]
+      "Unit 50-1":[1756.25,169],"Unit 50-2":[1146,151],"Unit 51-1":[208.25,46],
+      "Unit 51-2":[1417.5,158],"Unit 18":[768.5,141],"Unit 72-1":[1898,106],
+      "Unit 72-2":[104,11],"Unit 72-3":[252,14],"Unit 72-4":[1068,208],
+      "FLARE":[1243,211],"TANK A":[753,92],"TANK B":[4,1],"BOG":[0,0]
     };
     var PREV={
-      "Unit 50-1":[1756.25,169],"Unit 50-2":[998,121],
-      "Unit 51-1":[208.25,46],"Unit 51-2":[1409.5,157],
-      "Unit 18":[721.25,123],"Unit 72-1":[1428,81],
-      "Unit 72-2":[104,11],"Unit 72-3":[252,14],
-      "Unit 72-4":[1024,191],"FLARE":[1243,211],
-      "TANK A":[352,36],"TANK B":[0,0],"BOG":[0,0]
+      "Unit 50-1":[1756.25,169],"Unit 50-2":[1088,138],"Unit 51-1":[208.25,46],
+      "Unit 51-2":[1417.5,158],"Unit 18":[764.75,136],"Unit 72-1":[1710,95],
+      "Unit 72-2":[104,11],"Unit 72-3":[252,14],"Unit 72-4":[1065,207],
+      "FLARE":[1243,211],"TANK A":[538,58],"TANK B":[0,0],"BOG":[0,0]
     };
-    var badA=[],dailyTotal=0,afterCut=[],oldPeriod=0,newPeriod=0;
+    var badA=[],dailyTotal=0,afterCut=[],oldPeriod=0,newPeriod=0,newDaily={};
     info.forEach(function(x){
-      var ex=EXPECT[x.u];
-      if(!ex||Math.abs(x.act-ex[0])>=0.005||x.nw!==ex[1])badA.push(x.u);
+      var ex=EXPECT[x.u];if(!ex||Math.abs(x.act-ex[0])>=0.005||x.nw!==ex[1])badA.push(x.u);
       x.rows.forEach(function(r){
-        dailyTotal+=r.v;
-        if(r.d>CUT)afterCut.push(x.u+' '+fdt(r.d));
-        if(r.d<=new Date(2026,11,14))oldPeriod+=r.v;
-        else newPeriod+=r.v;
+        dailyTotal+=r.v;if(r.d>CUT)afterCut.push(x.u+' '+fdt(r.d));
+        if(r.d<=new Date(2026,11,17))oldPeriod+=r.v;
+        else{newPeriod+=r.v;var k=r.d.getDate();newDaily[k]=(newDaily[k]||0)+r.v;}
       });
     });
-    h+=row(badA.length===0,'All 13 area Actual totals and weld counts match the Excel reference values'+(badA.length?' (differs: '+badA.join(', ')+')':''));
-    h+=row(Math.abs(dailyTotal-sumA)<0.005,'Sum of daily Actual = <b>'+fmt(dailyTotal,2)+'</b>, matching the area total');
+    h+=row(badA.length===0,'Actual totals and weld counts of all areas match Excel reference values'+(badA.length?' (differs: '+badA.join(', ')+')':''));
+    h+=row(Math.abs(dailyTotal-sumA)<0.005,'Daily Actual sum = <b>'+fmt(dailyTotal,2)+'</b>, matching area total');
     h+=row(afterCut.length===0,'No embedded Actual date exceeds cut-off'+(afterCut.length?' ('+afterCut.join(', ')+')':''));
-    h+=row(Math.abs(oldPeriod-9506.25)<0.005&&Math.abs(newPeriod-640.5)<0.005,'Through 14 Dec recalculated = '+fmt(oldPeriod,2)+' DI; 15–17 Dec = '+fmt(newPeriod,2)+' DI. Previous through 14 Dec = 9,496.25 DI; historical net +10 DI');
-    h+=row(Math.abs(sumA-9496.25-650.5)<0.005&&sumW-1160===83,'Change vs file (14) = <b>+650.50 DI / +83 welds</b>: historical +10 DI / +3 welds, new dates +640.50 DI / +80 welds');
-    h+=row(Math.abs(sumT-37848.85)<0.005,'Dashboard Total DI retained = <b>'+fmt(sumT,2)+'</b>; Excel totals were not substituted');
+    h+=row(Math.abs(oldPeriod-10136.75)<0.005&&Math.abs(newPeriod-481.75)<0.005,'Through 17 Dec recalculated = '+fmt(oldPeriod,2)+' DI / 1,244 source rows; 18–20 Dec = '+fmt(newPeriod,2)+' DI / 64 source rows');
+    h+=row(Math.abs((newDaily[18]||0)-179)<0.005&&Math.abs((newDaily[19]||0)-153.75)<0.005&&Math.abs((newDaily[20]||0)-149)<0.005,'18 Dec = 179 DI; 19 Dec = 153.75 DI; 20 Dec = 149 DI');
+    h+=row(Math.abs(sumA-10146.75-471.75)<0.005&&sumW-1243===65,'Change versus file (15) = <b>+471.75 DI / +65 welds</b>; history -10 DI / +1 dated row, new-date period 481.75 DI / 64 dated rows');
+    h+=row(Math.abs(sumT-37848.85)<0.005,'Retained dashboard Total DI = <b>'+fmt(sumT,2)+'</b>; Excel denominators were not substituted');
     if(SC){
-      var ci=SC.ci,okc=(ci>=0&&ci<SC.days.length);
-      h+=row(okc&&Math.abs(SC.A[ci]-sumA)<0.005,'S-curve Actual at cut-off = <b>'+fmt(okc?SC.A[ci]:0,2)+'</b>, matching area Actual total');
-    }else{
-      h+=row(false,'S-curve: data calculation failed ('+(window.LSP_SC_ERR||'unknown reason')+')');
-    }
+      var ci=SC.ci,okc=ci>=0&&ci<SC.days.length;
+      h+=row(okc&&Math.abs(SC.A[ci]-sumA)<0.005,'S-curve Actual at cut-off = <b>'+fmt(okc?SC.A[ci]:0,2)+'</b>, matching area Actual');
+    }else h+=row(false,'S-curve calculation failed ('+(window.LSP_SC_ERR||'unknown reason')+')');
     var S3=window.LSP_SC3;
     if(S3){
-      var mono=true,q;
-      for(q=1;q<S3.L3.length;q++){if(S3.L3[q]<S3.L3[q-1]-1e-9){mono=false;break;}}
-      h+=row(S3.l3weeks===33&&Math.abs(S3.l3tot-37948.7)<5,'L3 plan: <b>'+S3.l3weeks+'</b> weekly points; final cumulative = <b>'+fmt(S3.l3tot,0)+'</b> DI (Field DI reference 37,948.7; small rounding difference)');
-      h+=row(mono,'L3 plan: cumulative line never goes down');
-    }else{
-      h+=row(false,'L3 plan: data calculation failed ('+(window.LSP_SC3_ERR||'unknown reason')+')');
-    }
+      var mono=true,q;for(q=1;q<S3.L3.length;q++){if(S3.L3[q]<S3.L3[q-1]-1e-9){mono=false;break;}}
+      h+=row(S3.l3weeks===33&&Math.abs(S3.l3tot-37948.7)<5,'L3: '+S3.l3weeks+' weekly points; final cumulative '+fmt(S3.l3tot,0)+' DI (Field DI reference 37,948.7; rounding difference)');
+      h+=row(mono,'L3 cumulative line never goes down');
+    }else h+=row(false,'L3 calculation failed ('+(window.LSP_SC3_ERR||'unknown reason')+')');
     var FIELD={"Unit 50-1":2667.0,"Unit 51-1":266.8,"Unit 51-2":1440.0,"Unit 50-2":2051.8,"Unit 18":749.5,"Unit 72-1":2871.5,"Unit 72-2":491.5,"Unit 72-3":436.0,"Unit 72-4":3946.0,"TANK A":7425.0,"TANK B":7425.0,"BOG":3229.8,"FLARE":4948.8};
     var badL=[],nL=0;
     Object.keys(FIELD).forEach(function(u){
-      var pts=l3Pts(u);
-      if(!pts){badL.push(u+' (not found)');return;}
-      nL++;
-      if(Math.abs(pts[pts.length-1].v-FIELD[u])>0.6){badL.push(u+' ('+fmt(pts[pts.length-1].v,1)+' vs '+fmt(FIELD[u],1)+')');}
+      var pts=l3Pts(u);if(!pts){badL.push(u+' (not found)');return;}nL++;
+      if(Math.abs(pts[pts.length-1].v-FIELD[u])>0.6)badL.push(u+' ('+fmt(pts[pts.length-1].v,1)+' vs '+fmt(FIELD[u],1)+')');
     });
-    h+=row(nL===13&&badL.length===0,'L3 per area: final weekly values match Field DI within 0.6 rounding tolerance'+(badL.length?' (differs: '+badL.join(', ')+')':''));
+    h+=row(nL===13&&badL.length===0,'L3 area final values match Field DI within 0.6 rounding tolerance'+(badL.length?' (differs: '+badL.join(', ')+')':''));
 
-    h+='<br><b>Actual change vs file (14)</b>';
-    h+='<table class="tbl"><tr><th>Area</th><th>Actual DI</th><th>Welds</th><th>Change DI</th><th>Change welds</th></tr>';
+    h+='<br><b>Actual change vs file (15)</b><table class="tbl"><tr><th>Area</th><th>Actual DI</th><th>Welds</th><th>Change DI</th><th>Change welds</th></tr>';
     info.forEach(function(x){
       var p=PREV[x.u],da=x.act-p[0],dw=x.nw-p[1];
       h+='<tr><td>'+x.u+'</td><td>'+fmt(x.act,2)+'</td><td>'+x.nw+'</td><td>'+(da>0?'+':'')+fmt(da,2)+'</td><td>'+(dw>0?'+':'')+dw+'</td></tr>';
     });
-    h+='<tr><td><b>Total</b></td><td><b>'+fmt(sumA,2)+'</b></td><td><b>'+sumW+'</b></td><td><b>+650.5</b></td><td><b>+83</b></td></tr></table>';
-    h+='<br><b>Historical changes versus file (14)</b><br>TANK A 28 Nov: 0 → 2 DI; Unit 51-2 18 Nov: 28 → 36 DI; Unit 72-1 22 Oct: 36 → 18 DI, 23 Oct: 72 → 90 DI. Net +10 DI; verify source changes with the site team.<br>';
+    h+='<tr><td><b>Total</b></td><td><b>'+fmt(sumA,2)+'</b></td><td><b>'+sumW+'</b></td><td><b>+471.75</b></td><td><b>+65</b></td></tr></table>';
+    h+='<br><b>Historical changes / date moves</b><br>TANK A 8 Nov: 8 → 12 DI (+4), row 1301. TANK B 26 Nov: 0 → 4 DI, row 12824. Unit 72-1 22 Oct: 18 → 0 DI; the 18 DI row 1865 moved to 18 Dec. Unit 72-1 26 Nov: 44 → 16 DI; 28 DI row 1521 moved to 24 Nov (0 → 28 DI). Net historical -10 DI.<br>';
+    h+='New-date 481.75 DI includes the re-dated 18 DI; do not label the entire period as newly added welds. Counts are qualifying row counts, not independently verified unique joints.<br>';
 
     var EXCEL_TOTAL={
-      "Unit 50-1":2702.75,"Unit 50-2":2052,"Unit 51-1":265.75,
-      "Unit 51-2":1449.5,"Unit 18":782,"Unit 72-1":2966.75,
-      "Unit 72-2":492,"Unit 72-3":436,"Unit 72-4":5412,
-      "FLARE":4043.25,"TANK A":5269.25,"TANK B":5316.75,"BOG":1479.25
+      "Unit 50-1":2702.75,"Unit 50-2":2060,"Unit 51-1":265.75,"Unit 51-2":1449.5,
+      "Unit 18":782,"Unit 72-1":2966.75,"Unit 72-2":492,"Unit 72-3":436,
+      "Unit 72-4":5412,"FLARE":4043.25,"TANK A":5266.25,"TANK B":5316.75,"BOG":1479.25
     };
     var exSum=0;
-    h+='<br><b>Total DI comparison — review only; dashboard values unchanged</b>';
-    h+='<table class="tbl"><tr><th>Area</th><th>Dashboard Total DI</th><th>Excel (15) Total DI</th><th>Excel − Dashboard</th></tr>';
+    h+='<br><b>Total DI comparison — review only; dashboard values unchanged</b><table class="tbl"><tr><th>Area</th><th>Dashboard Total DI</th><th>Excel (16) Total DI</th><th>Excel − Dashboard</th></tr>';
     info.forEach(function(x){
       var v=EXCEL_TOTAL[x.u],dv=v-x.tot;exSum+=v;
       h+='<tr><td>'+x.u+(x.manual?' (manual)':'')+'</td><td>'+fmt(x.tot,2)+'</td><td>'+fmt(v,2)+'</td><td>'+(dv>0?'+':'')+fmt(dv,2)+'</td></tr>';
     });
     h+='<tr><td><b>Total</b></td><td><b>'+fmt(sumT,2)+'</b></td><td><b>'+fmt(exSum,2)+'</b></td><td><b>'+fmt(exSum-sumT,2)+'</b></td></tr></table>';
-    h+=row(Math.abs(exSum-32667.25)<0.005,'Eligible Excel Total DI for 13 areas = 32,667.25 (all dates, including undated rows); not the Actual DI total');
+    h+=row(Math.abs(exSum-32672.25)<0.005,'Eligible Excel Total DI = 32,672.25 for 13 areas, including undated rows; not the Actual total');
+    h+='Excel scope Total DI changes versus file (15): Unit 50-2 +8 DI; TANK A -3 DI; others unchanged.<br>';
 
-    h+='<br><b class="neg">Scope / anomaly notes</b><br>';
-    h+='Unit 18 Actual 764.75 DI exceeds retained Total DI 750 by 14.75 DI. Remaining DI is negative under the original formula; review denominator and forecast. Eligible Excel Total DI is 782.<br>';
-    h+='Duplicate CODE 1: 50-ET-825001-08-011 (rows 758, 12822); 51-ET-725224-03-051 (rows 1170, 16580); 72-ET-725001-03-009-1 (rows 12327, 12328). No rows deduplicated. Unit 51-2 historical +8 DI needs confirmation.<br>';
-    h+='Blank TYPE excluded: TANK B 97 rows / 176.5 DI; Trestle 512 / 8,127 DI; LA 178 / 1,258 DI. Trestle remains excluded even where dated. BOG eligible Total DI 1,479.25 is undated, so Actual remains zero.<br>';
-    h+='Excel review found no invalid nonblank Welding date or zero-DI row in eligible PIPE scope. Differences in TYPE classification alter scope totals, not necessarily welded progress.<br>';
-    h+='<br>Excel full-period daily and area sums were checked; code edits were reviewed by reading. No browser, chart, JavaScript parser or export runtime test was performed. This page checks embedded values and does not re-read Excel.<br>';
+    h+='<br><b class="neg">Source anomalies — site verification needed</b><br>';
+    h+='TANK B row 12824 has CODE 1 50-ET-825001-08-013, the same as Unit 50-1 row 760. Same Welding date 26 Nov, but 4 vs 28 DI and different UNIT. TANK B now shows Actual under the stated rule; area assignment/code duplication is not independently confirmed.<br>';
+    h+='Other duplicate CODE 1 groups: 50-ET-825001-08-011 (rows 758, 12822); 51-ET-725224-03-051 (1170, 16580); 72-ET-725001-03-009-1 (12327, 12328). All qualifying rows retained; no deduplication.<br>';
+    h+='Blank TYPE excluded: TANK B 97 rows / 176.50 DI; Trestle 751 / 11,964.50 DI; LA 332 / 1,976.75 DI. Dated Trestle rows remain excluded. BOG has no qualifying Welding date.<br>';
+    h+='Unit 18 Actual 768.50 DI exceeds retained Total DI 750 by 18.50 DI. Original formulas retain negative remaining and potentially a past forecast; eligible Excel Total DI is 782.<br>';
+    h+='Excel review found no invalid nonblank Welding date, nonnumeric DI or zero-DI row in eligible PIPE scope.<br>';
+    h+='<br>Excel daily/area totals and file differences were checked. Code edits were reviewed by reading; JavaScript parsing, browser/chart interactions and exports were not runtime-tested. Checks use embedded values; no Excel is read at runtime.<br>';
     document.getElementById('checks').innerHTML=h;
   }
-  // ================= Export PowerPoint (original functions retained) =================
+  // Export PowerPoint: original calculations and date ranges retained.
   var EXP_FF='system-ui,-apple-system,"Segoe UI",Arial,sans-serif';
-  var MAPX=30,MAPY=116,MAPW=1100;
-  var X0=1160,X1=1890,CARDH=400,TY=MAPY+CARDH+26,RH=33;
+  var MAPX=30,MAPY=116,MAPW=1100,X0=1160,X1=1890,CARDH=400,TY=MAPY+CARDH+26,RH=33;
   function mapH(){return Math.round(MAPW*H/W);}
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function mkCanvas(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c;}
@@ -856,156 +667,93 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
     g.strokeStyle='#fff';g.strokeText(t,x,y);g.fillStyle='#111';g.fillText(t,x,y);
   }
   function niceStep(max,target){
-    var raw=max/target,mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),r=raw/mag;
-    return (r<=1?1:(r<=2?2:(r<=5?5:10)))*mag;
+    var raw=max/target,mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),r=raw/mag;return (r<=1?1:(r<=2?2:(r<=5?5:10)))*mag;
   }
   function renderOverviewBg(){
     var CW=1920,CH=1080,cv=mkCanvas(CW,CH),g=cv.getContext('2d'),i,k,mh=mapH();
-    g.fillStyle='#fff';g.fillRect(0,0,CW,CH);
-    g.textBaseline='alphabetic';
+    g.fillStyle='#fff';g.fillRect(0,0,CW,CH);g.textBaseline='alphabetic';
     T(g,'MATERIAL TANKS CONSTRUCTION WORK',30,50,'700 34px '+EXP_FF,'#0b5c5c');
     T(g,'Area Dashboard: Piping Fit-up & Welding DI | Actual counted by Welding date | Cut-off '+fdt(CUT),30,80,'400 18px '+EXP_FF,'#667');
-    g.fillStyle='#0b8a8a';g.fillRect(0,92,CW,4);
-    g.fillStyle='#cfd8dc';g.fillRect(MAPX,MAPY,MAPW,mh);
+    g.fillStyle='#0b8a8a';g.fillRect(0,92,CW,4);g.fillStyle='#cfd8dc';g.fillRect(MAPX,MAPY,MAPW,mh);
     T(g,'Plan image not available. Use "Choose Plan Image" on the web page, then export again.',MAPX+MAPW/2,MAPY+mh/2,'400 20px '+EXP_FF,'#78909c','center');
     var lg=[['#43a047','On or ahead of plan'],['#ffb300','Behind plan by up to 10 pp'],['#e53935','Behind plan by more than 10 pp'],['#b0bec5','Welding not started'],['#cfd8dc','Plan start date not reached']];
-    var lx=MAPX,ly=MAPY+mh+30;
-    g.font='400 15px '+EXP_FF;g.textAlign='left';
-    lg.forEach(function(it){
-      g.fillStyle=it[0];g.fillRect(lx,ly-12,14,14);
-      g.fillStyle='#556';g.fillText(it[1],lx+20,ly);
-      lx+=20+g.measureText(it[1]).width+24;
-    });
+    var lx=MAPX,ly=MAPY+mh+30;g.font='400 15px '+EXP_FF;g.textAlign='left';
+    lg.forEach(function(it){g.fillStyle=it[0];g.fillRect(lx,ly-12,14,14);g.fillStyle='#556';g.fillText(it[1],lx+20,ly);lx+=20+g.measureText(it[1]).width+24;});
     T(g,'Slide Show: click an area on the plan, or a row in the table, to open its detail slide.',MAPX,ly+44,'700 18px '+EXP_FF,'#0b5c5c');
     g.strokeStyle='#d5e3e3';g.lineWidth=2;g.strokeRect(X0,MAPY,X1-X0,CARDH);
     T(g,'Overall S-curve (cumulative DI, all areas)',X0+14,MAPY+34,'700 21px '+EXP_FF,'#0b5c5c');
     var S=window.LSP_SC;
-    if(!S){
-      T(g,'No S-curve data',X0+14,MAPY+80,'400 16px '+EXP_FF,'#c62828');
-    }else{
+    if(!S)T(g,'No S-curve data',X0+14,MAPY+80,'400 16px '+EXP_FF,'#c62828');
+    else{
       var n=S.days.length,ci=S.ci,pl=X0+66,pr=X1-20,pt=MAPY+60,pb=MAPY+300,pw=pr-pl,ph=pb-pt;
       var Xf=function(j){return pl+j/(n-1)*pw;},Yf=function(v){return pt+ph-v/S.ymax*ph;};
       for(k=0;k<=12&&k*S.step<=S.ymax+0.1;k++){
-        var vv=k*S.step;
-        g.strokeStyle='#e3eeee';g.lineWidth=1;g.beginPath();g.moveTo(pl,Yf(vv));g.lineTo(pr,Yf(vv));g.stroke();
+        var vv=k*S.step;g.strokeStyle='#e3eeee';g.lineWidth=1;g.beginPath();g.moveTo(pl,Yf(vv));g.lineTo(pr,Yf(vv));g.stroke();
         T(g,fmt(vv,0),pl-8,Yf(vv)+4,'400 13px '+EXP_FF,'#667','right');
       }
-      S.days.forEach(function(d,j){
-        if(d.getDate()===1){
-          g.strokeStyle='#eef4f4';g.lineWidth=1;g.beginPath();g.moveTo(Xf(j),pt);g.lineTo(Xf(j),pb);g.stroke();
-          T(g,MON[d.getMonth()]+' '+String(d.getFullYear()).slice(2),Xf(j),pb+20,'400 13px '+EXP_FF,'#667','center');
-        }
-      });
+      S.days.forEach(function(d,j){if(d.getDate()===1){g.strokeStyle='#eef4f4';g.lineWidth=1;g.beginPath();g.moveTo(Xf(j),pt);g.lineTo(Xf(j),pb);g.stroke();T(g,MON[d.getMonth()]+' '+String(d.getFullYear()).slice(2),Xf(j),pb+20,'400 13px '+EXP_FF,'#667','center');}});
       g.strokeStyle='#99bbbb';g.lineWidth=1;g.beginPath();g.moveTo(pl,pb);g.lineTo(pr,pb);g.stroke();
       g.strokeStyle='#e07b00';g.lineWidth=2.5;g.setLineDash([8,5]);g.beginPath();
-      for(i=0;i<n;i++){if(i){g.lineTo(Xf(i),Yf(S.P[i]));}else{g.moveTo(Xf(i),Yf(S.P[i]));}}
-      g.stroke();g.setLineDash([]);
+      for(i=0;i<n;i++){if(i)g.lineTo(Xf(i),Yf(S.P[i]));else g.moveTo(Xf(i),Yf(S.P[i]));}g.stroke();g.setLineDash([]);
       g.strokeStyle='#0b8a8a';g.lineWidth=3.2;g.lineJoin='round';g.beginPath();
-      for(i=0;i<=ci&&i<n;i++){if(i){g.lineTo(Xf(i),Yf(S.A[i]));}else{g.moveTo(Xf(i),Yf(S.A[i]));}}
-      g.stroke();
+      for(i=0;i<=ci&&i<n;i++){if(i)g.lineTo(Xf(i),Yf(S.A[i]));else g.moveTo(Xf(i),Yf(S.A[i]));}g.stroke();
       if(ci>=0&&ci<n){
         g.strokeStyle='#0b5c5c';g.lineWidth=1.2;g.setLineDash([4,4]);g.beginPath();g.moveTo(Xf(ci),pt);g.lineTo(Xf(ci),pb);g.stroke();g.setLineDash([]);
         g.beginPath();g.arc(Xf(ci),Yf(S.A[ci]),6,0,Math.PI*2);g.fillStyle='#fff';g.fill();g.strokeStyle='#0b5c5c';g.lineWidth=3;g.stroke();
-        var nearR=(Xf(ci)>pr-150);
-        T(g,'Cut-off '+fdt(CUT),Xf(ci)+(nearR?-8:8),pt+14,'700 13px '+EXP_FF,'#0b5c5c',nearR?'right':'left');
-        g.lineWidth=3.2;g.strokeStyle='#0b8a8a';g.beginPath();g.moveTo(X0+66,pb+48);g.lineTo(X0+92,pb+48);g.stroke();
-        T(g,'Actual (cum.)',X0+98,pb+53,'400 14px '+EXP_FF,'#556');
+        var nearR=Xf(ci)>pr-150;T(g,'Cut-off '+fdt(CUT),Xf(ci)+(nearR?-8:8),pt+14,'700 13px '+EXP_FF,'#0b5c5c',nearR?'right':'left');
+        g.lineWidth=3.2;g.strokeStyle='#0b8a8a';g.beginPath();g.moveTo(X0+66,pb+48);g.lineTo(X0+92,pb+48);g.stroke();T(g,'Actual (cum.)',X0+98,pb+53,'400 14px '+EXP_FF,'#556');
         g.strokeStyle='#e07b00';g.lineWidth=2.5;g.setLineDash([8,5]);g.beginPath();g.moveTo(X0+230,pb+48);g.lineTo(X0+256,pb+48);g.stroke();g.setLineDash([]);
         T(g,'Plan (cum.)',X0+262,pb+53,'400 14px '+EXP_FF,'#556');
         T(g,'At cut-off '+fdt(CUT)+': Actual '+fmt(S.A[ci],0)+' DI ('+fmt(S.A[ci]/S.tot*100,1)+'%) | Plan '+fmt(S.P[ci],0)+' DI ('+fmt(S.P[ci]/S.tot*100,1)+'%)',X0+14,pb+80,'400 15px '+EXP_FF,'#334');
         T(g,'Total DI '+fmt(S.tot,0)+' (incl. manual TANK A, TANK B, BOG, FLARE)',X0+14,pb+100,'400 13px '+EXP_FF,'#667');
       }
     }
-    var cR=[X1-300,X1-210,X1-120,X1-14];
-    g.fillStyle='#0b8a8a';g.fillRect(X0,TY,X1-X0,RH+2);
-    T(g,'Area',X0+14,TY+23,'700 15px '+EXP_FF,'#fff');
-    T(g,'Actual DI',cR[0],TY+23,'700 15px '+EXP_FF,'#fff','right');
-    T(g,'Actual %',cR[1],TY+23,'700 15px '+EXP_FF,'#fff','right');
-    T(g,'Plan %',cR[2],TY+23,'700 15px '+EXP_FF,'#fff','right');
-    T(g,'Var. (pp)',cR[3],TY+23,'700 15px '+EXP_FF,'#fff','right');
+    var cR=[X1-300,X1-210,X1-120,X1-14];g.fillStyle='#0b8a8a';g.fillRect(X0,TY,X1-X0,RH+2);
+    T(g,'Area',X0+14,TY+23,'700 15px '+EXP_FF,'#fff');T(g,'Actual DI',cR[0],TY+23,'700 15px '+EXP_FF,'#fff','right');
+    T(g,'Actual %',cR[1],TY+23,'700 15px '+EXP_FF,'#fff','right');T(g,'Plan %',cR[2],TY+23,'700 15px '+EXP_FF,'#fff','right');T(g,'Var. (pp)',cR[3],TY+23,'700 15px '+EXP_FF,'#fff','right');
     info.forEach(function(x,j){
-      var yy=TY+RH+2+j*RH;
-      if(j%2){g.fillStyle='#f4fafa';g.fillRect(X0,yy,X1-X0,RH);}
-      g.fillStyle=colorOf(x);g.fillRect(X0+2,yy+6,6,RH-12);
-      T(g,x.u,X0+18,yy+23,'400 15px '+EXP_FF,'#1f2d2d');
-      T(g,fmt(x.act,2),cR[0],yy+23,'400 15px '+EXP_FF,'#1f2d2d','right');
-      T(g,fmt(x.actPct,1)+'%',cR[1],yy+23,'400 15px '+EXP_FF,'#1f2d2d','right');
-      T(g,fmt(x.planPct,1)+'%',cR[2],yy+23,'400 15px '+EXP_FF,'#1f2d2d','right');
+      var yy=TY+RH+2+j*RH;if(j%2){g.fillStyle='#f4fafa';g.fillRect(X0,yy,X1-X0,RH);}g.fillStyle=colorOf(x);g.fillRect(X0+2,yy+6,6,RH-12);
+      T(g,x.u,X0+18,yy+23,'400 15px '+EXP_FF,'#1f2d2d');T(g,fmt(x.act,2),cR[0],yy+23,'400 15px '+EXP_FF,'#1f2d2d','right');
+      T(g,fmt(x.actPct,1)+'%',cR[1],yy+23,'400 15px '+EXP_FF,'#1f2d2d','right');T(g,fmt(x.planPct,1)+'%',cR[2],yy+23,'400 15px '+EXP_FF,'#1f2d2d','right');
       T(g,(x.vr>=0?'+':'')+fmt(x.vr,1),cR[3],yy+23,'400 15px '+EXP_FF,x.vr<0?'#c62828':'#2e7d32','right');
     });
-    T(g,'Snapshot at cut-off '+fdt(CUT)+' | Static picture: numbers do not update when data changes',30,CH-20,'400 14px '+EXP_FF,'#889');
-    return cv;
+    T(g,'Snapshot at cut-off '+fdt(CUT)+' | Static picture: numbers do not update when data changes',30,CH-20,'400 14px '+EXP_FF,'#889');return cv;
   }
   function renderLabels(){
-    var sc=2,mh=mapH(),cv=mkCanvas(MAPW*sc,mh*sc),g=cv.getContext('2d');
-    g.scale(sc,sc);g.textBaseline='alphabetic';
+    var sc=2,mh=mapH(),cv=mkCanvas(MAPW*sc,mh*sc),g=cv.getContext('2d');g.scale(sc,sc);g.textBaseline='alphabetic';
     info.forEach(function(x){
-      var b=boxes[x.u]; if(!b||b.staged)return;
-      var rw=b.w*MAPW,rh=b.h*mh,cx=b.x*MAPW+rw/2,cy=b.y*mh+rh/2,two=(rh>=40);
-      lblTxt(g,x.u,cx,two?cy-2:cy+5,'700 15px '+EXP_FF,'center');
-      if(two){lblTxt(g,pctLabel(x),cx,cy+15,'400 13px '+EXP_FF,'center');}
-    });
-    return cv;
+      var b=boxes[x.u];if(!b||b.staged)return;var rw=b.w*MAPW,rh=b.h*mh,cx=b.x*MAPW+rw/2,cy=b.y*mh+rh/2,two=rh>=40;
+      lblTxt(g,x.u,cx,two?cy-2:cy+5,'700 15px '+EXP_FF,'center');if(two)lblTxt(g,pctLabel(x),cx,cy+15,'400 13px '+EXP_FF,'center');
+    });return cv;
   }
   function drawDetailChart(g,x,cx,cy,cw,ch){
-    var i,k;
-    g.strokeStyle='#d5e3e3';g.lineWidth=2;g.strokeRect(cx,cy,cw,ch);
+    var i,k;g.strokeStyle='#d5e3e3';g.lineWidth=2;g.strokeRect(cx,cy,cw,ch);
     T(g,'Cumulative DI vs plan, and Actual DI per day',cx+16,cy+34,'700 21px '+EXP_FF,'#0b5c5c');
-    var start=x.first<x.s?x.first:x.s,end=x.f,days=[],A=[],P=[],D=[],c=0,map={};
-    x.rows.forEach(function(r){map[+r.d]=r.v;});
-    for(var d=new Date(start);d<=end;d=addD(d,1)){
-      var v=map[+d]||0;days.push(d);
-      P.push(x.rate*Math.min(Math.max(diff(d,x.s)+1,0),x.nd));
-      if(d<=CUT){c+=v;A.push(c);D.push(v);}else{A.push(null);D.push(null);}
-    }
-    var n=days.length,ci=diff(CUT,days[0]);
-    var pl=cx+84,pr=cx+cw-74,pt=cy+64,pb=cy+ch-110,pw=pr-pl,ph=pb-pt;
-    var st=niceStep(x.tot,6),ymax=Math.ceil(x.tot/st)*st;
-    var dmax=1;D.forEach(function(v){if(v!==null&&v>dmax)dmax=v;});
+    var start=x.first<x.s?x.first:x.s,end=x.f,days=[],A=[],P=[],D=[],c=0,map={};x.rows.forEach(function(r){map[+r.d]=r.v;});
+    for(var d=new Date(start);d<=end;d=addD(d,1)){var v=map[+d]||0;days.push(d);P.push(x.rate*Math.min(Math.max(diff(d,x.s)+1,0),x.nd));if(d<=CUT){c+=v;A.push(c);D.push(v);}else{A.push(null);D.push(null);}}
+    var n=days.length,ci=diff(CUT,days[0]),pl=cx+84,pr=cx+cw-74,pt=cy+64,pb=cy+ch-110,pw=pr-pl,ph=pb-pt;
+    var st=niceStep(x.tot,6),ymax=Math.ceil(x.tot/st)*st,dmax=1;D.forEach(function(v){if(v!==null&&v>dmax)dmax=v;});
     var st2=niceStep(dmax,6),y2max=Math.ceil(dmax/st2)*st2;
-    var Xf=function(j){return pl+(n>1?j/(n-1):0)*pw;};
-    var Yf=function(v){return pt+ph-v/ymax*ph;};
-    var Y2=function(v){return pt+ph-v/y2max*ph;};
-    for(k=0;k*st<=ymax+0.001;k++){
-      g.strokeStyle='#e3eeee';g.lineWidth=1;g.beginPath();g.moveTo(pl,Yf(k*st));g.lineTo(pr,Yf(k*st));g.stroke();
-      T(g,fmt(k*st,0),pl-8,Yf(k*st)+5,'400 14px '+EXP_FF,'#667','right');
-    }
-    for(k=0;k*st2<=y2max+0.001;k++){
-      T(g,fmt(k*st2,0),pr+8,Y2(k*st2)+5,'400 14px '+EXP_FF,'#667','left');
-    }
-    days.forEach(function(d,j){
-      if(d.getDate()===1){
-        g.strokeStyle='#eef4f4';g.lineWidth=1;g.beginPath();g.moveTo(Xf(j),pt);g.lineTo(Xf(j),pb);g.stroke();
-        T(g,MON[d.getMonth()]+' '+String(d.getFullYear()).slice(2),Xf(j),pb+22,'400 14px '+EXP_FF,'#667','center');
-      }
-    });
+    var Xf=function(j){return pl+(n>1?j/(n-1):0)*pw;},Yf=function(v){return pt+ph-v/ymax*ph;},Y2=function(v){return pt+ph-v/y2max*ph;};
+    for(k=0;k*st<=ymax+0.001;k++){g.strokeStyle='#e3eeee';g.lineWidth=1;g.beginPath();g.moveTo(pl,Yf(k*st));g.lineTo(pr,Yf(k*st));g.stroke();T(g,fmt(k*st,0),pl-8,Yf(k*st)+5,'400 14px '+EXP_FF,'#667','right');}
+    for(k=0;k*st2<=y2max+0.001;k++)T(g,fmt(k*st2,0),pr+8,Y2(k*st2)+5,'400 14px '+EXP_FF,'#667','left');
+    days.forEach(function(d,j){if(d.getDate()===1){g.strokeStyle='#eef4f4';g.lineWidth=1;g.beginPath();g.moveTo(Xf(j),pt);g.lineTo(Xf(j),pb);g.stroke();T(g,MON[d.getMonth()]+' '+String(d.getFullYear()).slice(2),Xf(j),pb+22,'400 14px '+EXP_FF,'#667','center');}});
     g.strokeStyle='#99bbbb';g.lineWidth=1;g.beginPath();g.moveTo(pl,pb);g.lineTo(pr,pb);g.stroke();
-    var bw=Math.max(1.5,pw/Math.max(n,1)*0.7);
-    g.fillStyle='rgba(11,138,138,0.35)';
-    for(i=0;i<n;i++){if(D[i]){g.fillRect(Xf(i)-bw/2,Y2(D[i]),bw,pb-Y2(D[i]));}}
+    var bw=Math.max(1.5,pw/Math.max(n,1)*0.7);g.fillStyle='rgba(11,138,138,0.35)';
+    for(i=0;i<n;i++)if(D[i])g.fillRect(Xf(i)-bw/2,Y2(D[i]),bw,pb-Y2(D[i]));
     g.strokeStyle='#e07b00';g.lineWidth=2.5;g.setLineDash([8,5]);g.beginPath();
-    for(i=0;i<n;i++){if(i){g.lineTo(Xf(i),Yf(P[i]));}else{g.moveTo(Xf(i),Yf(P[i]));}}
-    g.stroke();g.setLineDash([]);
-    g.strokeStyle='#0b8a8a';g.lineWidth=3.2;g.lineJoin='round';g.beginPath();
-    var first=true;
-    for(i=0;i<n;i++){if(A[i]!==null){if(first){g.moveTo(Xf(i),Yf(A[i]));first=false;}else{g.lineTo(Xf(i),Yf(A[i]));}}}
-    g.stroke();
+    for(i=0;i<n;i++){if(i)g.lineTo(Xf(i),Yf(P[i]));else g.moveTo(Xf(i),Yf(P[i]));}g.stroke();g.setLineDash([]);
+    g.strokeStyle='#0b8a8a';g.lineWidth=3.2;g.lineJoin='round';g.beginPath();var first=true;
+    for(i=0;i<n;i++){if(A[i]!==null){if(first){g.moveTo(Xf(i),Yf(A[i]));first=false;}else g.lineTo(Xf(i),Yf(A[i]));}}g.stroke();
     if(ci>=0&&ci<n){
       g.strokeStyle='#0b5c5c';g.lineWidth=1.2;g.setLineDash([4,4]);g.beginPath();g.moveTo(Xf(ci),pt);g.lineTo(Xf(ci),pb);g.stroke();g.setLineDash([]);
-      var nearR=(Xf(ci)>pr-150);
-      T(g,'Cut-off '+fdt(CUT),Xf(ci)+(nearR?-8:8),pt+14,'700 14px '+EXP_FF,'#0b5c5c',nearR?'right':'left');
+      var nearR=Xf(ci)>pr-150;T(g,'Cut-off '+fdt(CUT),Xf(ci)+(nearR?-8:8),pt+14,'700 14px '+EXP_FF,'#0b5c5c',nearR?'right':'left');
     }
     g.save();g.translate(cx+22,pt+ph/2);g.rotate(-Math.PI/2);T(g,'Cumulative DI',0,0,'400 14px '+EXP_FF,'#667','center');g.restore();
     g.save();g.translate(cx+cw-16,pt+ph/2);g.rotate(-Math.PI/2);T(g,'DI/day',0,0,'400 14px '+EXP_FF,'#667','center');g.restore();
-    var ly=pb+64,lx=pl;
-    g.lineWidth=3.2;g.strokeStyle='#0b8a8a';g.beginPath();g.moveTo(lx,ly);g.lineTo(lx+26,ly);g.stroke();
-    T(g,'Actual (cum.)',lx+34,ly+5,'400 15px '+EXP_FF,'#556');
-    lx+=190;
-    g.strokeStyle='#e07b00';g.lineWidth=2.5;g.setLineDash([8,5]);g.beginPath();g.moveTo(lx,ly);g.lineTo(lx+26,ly);g.stroke();g.setLineDash([]);
-    T(g,'Plan (cum.)',lx+34,ly+5,'400 15px '+EXP_FF,'#556');
-    lx+=170;
-    g.fillStyle='rgba(11,138,138,0.35)';g.fillRect(lx,ly-8,22,16);
-    T(g,'Actual DI/day',lx+30,ly+5,'400 15px '+EXP_FF,'#556');
+    var ly=pb+64,lx=pl;g.lineWidth=3.2;g.strokeStyle='#0b8a8a';g.beginPath();g.moveTo(lx,ly);g.lineTo(lx+26,ly);g.stroke();T(g,'Actual (cum.)',lx+34,ly+5,'400 15px '+EXP_FF,'#556');lx+=190;
+    g.strokeStyle='#e07b00';g.lineWidth=2.5;g.setLineDash([8,5]);g.beginPath();g.moveTo(lx,ly);g.lineTo(lx+26,ly);g.stroke();g.setLineDash([]);T(g,'Plan (cum.)',lx+34,ly+5,'400 15px '+EXP_FF,'#556');lx+=170;
+    g.fillStyle='rgba(11,138,138,0.35)';g.fillRect(lx,ly-8,22,16);T(g,'Actual DI/day',lx+30,ly+5,'400 15px '+EXP_FF,'#556');
   }
   function renderDetail(x){
     var CW=1920,CH=1080,cv=mkCanvas(CW,CH),g=cv.getContext('2d'),k;
@@ -1013,168 +761,96 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
     T(g,x.u+(x.manual?'   (Total DI set manually)':''),30,54,'700 38px '+EXP_FF,'#0b5c5c');
     T(g,'Piping Fit-up & Welding DI | Actual counted by Welding date | Cut-off '+fdt(CUT),30,80,'400 18px '+EXP_FF,'#667');
     g.fillStyle='#0b8a8a';g.fillRect(0,92,CW,4);
-    var cc=colorOf(x),tc=(cc==='#43a047'||cc==='#e53935')?'#fff':'#111';
-    g.fillStyle=cc;g.fillRect(1290,28,310,44);
-    T(g,statusText(x),1445,57,'700 20px '+EXP_FF,tc,'center');
-    var kp=[['Total DI',fmt(x.tot,2),''],
-      ['Actual DI to '+fdt(CUT),fmt(x.act,2),''],
-      ['Plan DI to '+fdt(CUT),fmt(x.planCut,1),''],
-      ['Actual % - Plan %',(x.vr>=0?'+':'')+fmt(x.vr,1)+' pp',x.act<=0?'':(x.vr<0?'bad':'good')],
-      ['Remaining DI',fmt(x.rem,1),''],
-      ['Welds with Welding date',fmt(x.nw,0),'']];
+    var cc=colorOf(x),tc=(cc==='#43a047'||cc==='#e53935')?'#fff':'#111';g.fillStyle=cc;g.fillRect(1290,28,310,44);T(g,statusText(x),1445,57,'700 20px '+EXP_FF,tc,'center');
+    var kp=[['Total DI',fmt(x.tot,2),''],['Actual DI to '+fdt(CUT),fmt(x.act,2),''],['Plan DI to '+fdt(CUT),fmt(x.planCut,1),''],['Actual % - Plan %',(x.vr>=0?'+':'')+fmt(x.vr,1)+' pp',x.act<=0?'':(x.vr<0?'bad':'good')],['Remaining DI',fmt(x.rem,1),''],['Welds with Welding date',fmt(x.nw,0),'']];
     var kw=(1860-5*14)/6;
     kp.forEach(function(it,j){
-      var kx=30+j*(kw+14),top=116;
-      g.strokeStyle='#d5e3e3';g.lineWidth=2;g.strokeRect(kx,top,kw,100);
+      var kx=30+j*(kw+14),top=116;g.strokeStyle='#d5e3e3';g.lineWidth=2;g.strokeRect(kx,top,kw,100);
       g.fillStyle=it[2]==='bad'?'#c62828':(it[2]==='good'?'#2e7d32':'#0b8a8a');g.fillRect(kx,top,kw,6);
-      T(g,it[1],kx+16,top+58,'700 34px '+EXP_FF,it[2]==='bad'?'#c62828':(it[2]==='good'?'#2e7d32':'#0b5c5c'));
-      T(g,it[0],kx+16,top+86,'400 16px '+EXP_FF,'#667');
+      T(g,it[1],kx+16,top+58,'700 34px '+EXP_FF,it[2]==='bad'?'#c62828':(it[2]==='good'?'#2e7d32':'#0b5c5c'));T(g,it[0],kx+16,top+86,'400 16px '+EXP_FF,'#667');
     });
-    var py=248,pw0=1860;
-    g.fillStyle='#e3eeee';g.fillRect(30,py,pw0,26);
-    g.fillStyle='#0b8a8a';g.fillRect(30,py,pw0*Math.min(x.actPct,100)/100,26);
+    var py=248,pw0=1860;g.fillStyle='#e3eeee';g.fillRect(30,py,pw0,26);g.fillStyle='#0b8a8a';g.fillRect(30,py,pw0*Math.min(x.actPct,100)/100,26);
     g.fillStyle='#e07b00';g.fillRect(30+pw0*Math.min(x.planPct,100)/100-2,py-4,4,34);
-    T(g,'Actual '+fmt(x.actPct,1)+'%',30,py+54,'400 17px '+EXP_FF,'#556');
-    T(g,'| Plan '+fmt(x.planPct,1)+'%',1890,py+54,'400 17px '+EXP_FF,'#e07b00','right');
-    if(x.act>0){
-      drawDetailChart(g,x,30,340,1150,660);
-    }else{
-      g.strokeStyle='#d5e3e3';g.lineWidth=2;g.strokeRect(30,340,1150,660);
-      T(g,x.notDue?'Plan start date not reached yet':'Plan start date reached but no weld yet',605,680,'400 30px '+EXP_FF,'#667','center');
-    }
+    T(g,'Actual '+fmt(x.actPct,1)+'%',30,py+54,'400 17px '+EXP_FF,'#556');T(g,'| Plan '+fmt(x.planPct,1)+'%',1890,py+54,'400 17px '+EXP_FF,'#e07b00','right');
+    if(x.act>0)drawDetailChart(g,x,30,340,1150,660);
+    else{g.strokeStyle='#d5e3e3';g.lineWidth=2;g.strokeRect(30,340,1150,660);T(g,x.notDue?'Plan start date not reached yet':'Plan start date reached but no weld yet',605,680,'400 30px '+EXP_FF,'#667','center');}
     var lx0=1210,lw0=680,fy=340,fr=46;
-    var facts=[['Plan start - finish',fdt(x.s)+' - '+fdt(x.f)+' ('+x.nd+' days)'],
-      ['Plan DI/day',fmt(x.rate,2)],
-      ['First / last weld',x.first?fdt(x.first)+' / '+fdt(x.last):'-'],
-      ['Days with weld',x.first?String(x.wdays):'-'],
-      ['Actual avg DI/day (calendar days)',x.avg===null?'-':fmt(x.avg,2)],
-      ['Forecast finish (by average)',x.fin?fdt(x.fin)+' ('+(x.varDays>0?'+':'')+x.varDays+' days vs plan)':'-']];
+    var facts=[['Plan start - finish',fdt(x.s)+' - '+fdt(x.f)+' ('+x.nd+' days)'],['Plan DI/day',fmt(x.rate,2)],['First / last weld',x.first?fdt(x.first)+' / '+fdt(x.last):'-'],['Days with weld',x.first?String(x.wdays):'-'],['Actual avg DI/day (calendar days)',x.avg===null?'-':fmt(x.avg,2)],['Forecast finish (by average)',x.fin?fdt(x.fin)+' ('+(x.varDays>0?'+':'')+x.varDays+' days vs plan)':'-']];
     g.strokeStyle='#d5e3e3';g.lineWidth=2;g.strokeRect(lx0,fy,lw0,fr*facts.length);
-    facts.forEach(function(r,j){
-      var yy=fy+j*fr;
-      if(j%2){g.fillStyle='#f4fafa';g.fillRect(lx0+1,yy,lw0-2,fr);}
-      T(g,r[0],lx0+14,yy+30,'400 17px '+EXP_FF,'#445');
-      T(g,r[1],lx0+lw0-14,yy+30,'700 17px '+EXP_FF,'#1f2d2d','right');
-    });
-    if(x.wdays>0&&x.wdays<3){
-      T(g,'Only '+x.wdays+' day(s) of weld data: the average and forecast are uncertain.',lx0,fy+fr*facts.length+34,'400 17px '+EXP_FF,'#8a5a00');
-    }
+    facts.forEach(function(r,j){var yy=fy+j*fr;if(j%2){g.fillStyle='#f4fafa';g.fillRect(lx0+1,yy,lw0-2,fr);}T(g,r[0],lx0+14,yy+30,'400 17px '+EXP_FF,'#445');T(g,r[1],lx0+lw0-14,yy+30,'700 17px '+EXP_FF,'#1f2d2d','right');});
+    if(x.wdays>0&&x.wdays<3)T(g,'Only '+x.wdays+' day(s) of weld data: the average and forecast are uncertain.',lx0,fy+fr*facts.length+34,'400 17px '+EXP_FF,'#8a5a00');
     var ty7=700;
     if(x.act>0){
-      var map7={};x.rows.forEach(function(r){map7[+r.d]=r.v;});
-      var c0=110,cwid=(lw0-c0)/8;
-      g.fillStyle='#0b8a8a';g.fillRect(lx0,ty7,lw0,44);
-      T(g,'Last 7 days',lx0+10,ty7+29,'700 16px '+EXP_FF,'#fff');
-      g.fillStyle='#f4fafa';g.fillRect(lx0,ty7+44,lw0,44);
-      T(g,'Actual DI',lx0+10,ty7+44+29,'400 16px '+EXP_FF,'#1f2d2d');
+      var map7={};x.rows.forEach(function(r){map7[+r.d]=r.v;});var c0=110,cwid=(lw0-c0)/8;
+      g.fillStyle='#0b8a8a';g.fillRect(lx0,ty7,lw0,44);T(g,'Last 7 days',lx0+10,ty7+29,'700 16px '+EXP_FF,'#fff');
+      g.fillStyle='#f4fafa';g.fillRect(lx0,ty7+44,lw0,44);T(g,'Actual DI',lx0+10,ty7+44+29,'400 16px '+EXP_FF,'#1f2d2d');
       var tot7=0;
-      for(k=6;k>=0;k--){
-        var dd=addD(CUT,-k),vv=map7[+dd]||0,j=6-k,ex=lx0+c0+(j+1)*cwid-8;
-        tot7+=vv;
-        T(g,dd.getDate()+' '+MON[dd.getMonth()],ex,ty7+29,'700 15px '+EXP_FF,'#fff','right');
-        T(g,vv?fmt(vv,2):'-',ex,ty7+44+29,'400 16px '+EXP_FF,vv?'#1f2d2d':'#889','right');
-      }
-      T(g,'Total',lx0+lw0-8,ty7+29,'700 15px '+EXP_FF,'#fff','right');
-      T(g,fmt(tot7,2),lx0+lw0-8,ty7+44+29,'700 16px '+EXP_FF,'#1f2d2d','right');
+      for(k=6;k>=0;k--){var dd=addD(CUT,-k),vv=map7[+dd]||0,j=6-k,ex=lx0+c0+(j+1)*cwid-8;tot7+=vv;T(g,dd.getDate()+' '+MON[dd.getMonth()],ex,ty7+29,'700 15px '+EXP_FF,'#fff','right');T(g,vv?fmt(vv,2):'-',ex,ty7+44+29,'400 16px '+EXP_FF,vv?'#1f2d2d':'#889','right');}
+      T(g,'Total',lx0+lw0-8,ty7+29,'700 15px '+EXP_FF,'#fff','right');T(g,fmt(tot7,2),lx0+lw0-8,ty7+44+29,'700 16px '+EXP_FF,'#1f2d2d','right');
       g.strokeStyle='#d5e3e3';g.lineWidth=2;g.strokeRect(lx0,ty7,lw0,88);
     }
-    T(g,'Snapshot at cut-off '+fdt(CUT)+' | Static picture: numbers do not update when data changes',30,CH-20,'400 14px '+EXP_FF,'#889');
-    return cv;
+    T(g,'Snapshot at cut-off '+fdt(CUT)+' | Static picture: numbers do not update when data changes',30,CH-20,'400 14px '+EXP_FF,'#889');return cv;
   }
-  function canvasBlob(cv){
-    return new Promise(function(res,rej){
-      try{cv.toBlob(function(b){if(b){res(b);}else{rej(new Error('Could not create image'));}},'image/png');}
-      catch(e){rej(e);}
-    });
-  }
-  function cvBytes(cv){
-    return canvasBlob(cv).then(function(b){return b.arrayBuffer();}).then(function(ab){return new Uint8Array(ab);});
-  }
+  function canvasBlob(cv){return new Promise(function(res,rej){try{cv.toBlob(function(b){if(b)res(b);else rej(new Error('Could not create image'));},'image/png');}catch(e){rej(e);}});}
+  function cvBytes(cv){return canvasBlob(cv).then(function(b){return b.arrayBuffer();}).then(function(ab){return new Uint8Array(ab);});}
   function seq(list,fn){return list.reduce(function(p,it){return p.then(function(){return fn(it);});},Promise.resolve());}
   function normImg(buf){
     var u=new Uint8Array(buf);
-    if(u.length>8&&u[0]===0x89&&u[1]===0x50&&u[2]===0x4E&&u[3]===0x47){return Promise.resolve({b:u,ext:'png'});}
-    if(u.length>3&&u[0]===0xFF&&u[1]===0xD8){return Promise.resolve({b:u,ext:'jpeg'});}
-    return createImageBitmap(new Blob([buf])).then(function(bm){
-      var c=mkCanvas(bm.width,bm.height);c.getContext('2d').drawImage(bm,0,0);return canvasBlob(c);
-    }).then(function(b){return b.arrayBuffer();}).then(function(ab){return {b:new Uint8Array(ab),ext:'png'};});
+    if(u.length>8&&u[0]===0x89&&u[1]===0x50&&u[2]===0x4E&&u[3]===0x47)return Promise.resolve({b:u,ext:'png'});
+    if(u.length>3&&u[0]===0xFF&&u[1]===0xD8)return Promise.resolve({b:u,ext:'jpeg'});
+    return createImageBitmap(new Blob([buf])).then(function(bm){var c=mkCanvas(bm.width,bm.height);c.getContext('2d').drawImage(bm,0,0);return canvasBlob(c);}).then(function(b){return b.arrayBuffer();}).then(function(ab){return {b:new Uint8Array(ab),ext:'png'};});
   }
   function mapBytes(){
     var steps=[
-      function(){if(!pickedFile){return Promise.reject(new Error('no picked file'));}return pickedFile.arrayBuffer();},
-      function(){return fetch(img.currentSrc||img.src,{credentials:'same-origin'}).then(function(r){if(!r.ok){throw new Error('HTTP '+r.status);}return r.arrayBuffer();});},
+      function(){if(!pickedFile)return Promise.reject(new Error('no picked file'));return pickedFile.arrayBuffer();},
+      function(){return fetch(img.currentSrc||img.src,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();});},
       function(){return new Promise(function(res,rej){
         try{
-          if(!(img.complete&&img.naturalWidth>0)){throw new Error('image not loaded');}
+          if(!(img.complete&&img.naturalWidth>0))throw new Error('image not loaded');
           var c=mkCanvas(img.naturalWidth,img.naturalHeight);c.getContext('2d').drawImage(img,0,0);
-          c.toBlob(function(b){if(b){b.arrayBuffer().then(res,rej);}else{rej(new Error('toBlob failed'));}},'image/png');
+          c.toBlob(function(b){if(b)b.arrayBuffer().then(res,rej);else rej(new Error('toBlob failed'));},'image/png');
         }catch(e){rej(e);}
       });}
     ];
-    var p=Promise.reject(new Error('start'));
-    steps.forEach(function(s){p=p.catch(function(){return s().then(normImg);});});
-    return p.catch(function(){return null;});
+    var p=Promise.reject(new Error('start'));steps.forEach(function(s){p=p.catch(function(){return s().then(normImg);});});return p.catch(function(){return null;});
   }
   var CRCT=null;
   function crc32(u8){
-    var n,c,k,i;
-    if(!CRCT){CRCT=new Uint32Array(256);for(n=0;n<256;n++){c=n;for(k=0;k<8;k++){c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);}CRCT[n]=c>>>0;}}
-    c=0xFFFFFFFF;
-    for(i=0;i<u8.length;i++){c=CRCT[(c^u8[i])&255]^(c>>>8);}
-    return (c^0xFFFFFFFF)>>>0;
+    var n,c,k,i;if(!CRCT){CRCT=new Uint32Array(256);for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);CRCT[n]=c>>>0;}}
+    c=0xFFFFFFFF;for(i=0;i<u8.length;i++)c=CRCT[(c^u8[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;
   }
-  function u8cat(arr){
-    var n=0,p=0,o;
-    arr.forEach(function(a){n+=a.length;});
-    o=new Uint8Array(n);
-    arr.forEach(function(a){o.set(a,p);p+=a.length;});
-    return o;
-  }
+  function u8cat(arr){var n=0,p=0,o;arr.forEach(function(a){n+=a.length;});o=new Uint8Array(n);arr.forEach(function(a){o.set(a,p);p+=a.length;});return o;}
   function zipStore(files){
     var enc=new TextEncoder(),locals=[],cds=[],off=0;
     files.forEach(function(f){
-      var nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length;
-      var lh=new DataView(new ArrayBuffer(30));
+      var nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length,lh=new DataView(new ArrayBuffer(30));
       lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);
       lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nm.length,true);lh.setUint16(28,0,true);
       var ch=new DataView(new ArrayBuffer(46));
       ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint16(12,0,true);ch.setUint16(14,0x21,true);
       ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);ch.setUint16(28,nm.length,true);ch.setUint16(30,0,true);ch.setUint16(32,0,true);ch.setUint16(34,0,true);ch.setUint16(36,0,true);ch.setUint32(38,0,true);ch.setUint32(42,off,true);
-      locals.push(new Uint8Array(lh.buffer),nm,f.data);
-      cds.push(new Uint8Array(ch.buffer),nm);
-      off+=30+nm.length+sz;
+      locals.push(new Uint8Array(lh.buffer),nm,f.data);cds.push(new Uint8Array(ch.buffer),nm);off+=30+nm.length+sz;
     });
     var cdb=u8cat(cds),eo=new DataView(new ArrayBuffer(22));
-    eo.setUint32(0,0x06054b50,true);eo.setUint16(4,0,true);eo.setUint16(6,0,true);eo.setUint16(8,files.length,true);eo.setUint16(10,files.length,true);
-    eo.setUint32(12,cdb.length,true);eo.setUint32(16,off,true);eo.setUint16(20,0,true);
+    eo.setUint32(0,0x06054b50,true);eo.setUint16(4,0,true);eo.setUint16(6,0,true);eo.setUint16(8,files.length,true);eo.setUint16(10,files.length,true);eo.setUint32(12,cdb.length,true);eo.setUint32(16,off,true);eo.setUint16(20,0,true);
     return u8cat(locals.concat([cdb,new Uint8Array(eo.buffer)]));
   }
   var XH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
-  var NA='http://schemas.openxmlformats.org/drawingml/2006/main';
-  var NR='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
-  var NP='http://schemas.openxmlformats.org/presentationml/2006/main';
-  var NREL='http://schemas.openxmlformats.org/package/2006/relationships';
+  var NA='http://schemas.openxmlformats.org/drawingml/2006/main',NR='http://schemas.openxmlformats.org/officeDocument/2006/relationships',NP='http://schemas.openxmlformats.org/presentationml/2006/main',NREL='http://schemas.openxmlformats.org/package/2006/relationships';
   var GRP='<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>';
   function emu(v){return Math.round(v*6350);}
   function themeXml(){
     var cl=function(n,v){return '<a:'+n+'><a:srgbClr val="'+v+'"/></a:'+n+'>';};
-    var fill3='<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>';
-    var ln='<a:ln w="9525" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/></a:ln>';
-    var ef='<a:effectStyle><a:effectLst/></a:effectStyle>';
+    var fill3='<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>',ln='<a:ln w="9525" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/></a:ln>',ef='<a:effectStyle><a:effectLst/></a:effectStyle>';
     return XH+'<a:theme xmlns:a="'+NA+'" name="LSPE"><a:themeElements><a:clrScheme name="LSPE">'+
-      cl('dk1','1F2D2D')+cl('lt1','FFFFFF')+cl('dk2','0B5C5C')+cl('lt2','F4FAFA')+
-      cl('accent1','0B8A8A')+cl('accent2','E07B00')+cl('accent3','43A047')+cl('accent4','FFB300')+cl('accent5','E53935')+cl('accent6','78909C')+
-      cl('hlink','0B8A8A')+cl('folHlink','667788')+
+      cl('dk1','1F2D2D')+cl('lt1','FFFFFF')+cl('dk2','0B5C5C')+cl('lt2','F4FAFA')+cl('accent1','0B8A8A')+cl('accent2','E07B00')+cl('accent3','43A047')+cl('accent4','FFB300')+cl('accent5','E53935')+cl('accent6','78909C')+cl('hlink','0B8A8A')+cl('folHlink','667788')+
       '</a:clrScheme><a:fontScheme name="LSPE"><a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme>'+
-      '<a:fmtScheme name="LSPE"><a:fillStyleLst>'+fill3+fill3+fill3+'</a:fillStyleLst><a:lnStyleLst>'+ln+ln+ln+'</a:lnStyleLst><a:effectStyleLst>'+ef+ef+ef+'</a:effectStyleLst><a:bgFillStyleLst>'+fill3+fill3+fill3+'</a:bgFillStyleLst></a:fmtScheme>'+
-      '</a:themeElements></a:theme>';
+      '<a:fmtScheme name="LSPE"><a:fillStyleLst>'+fill3+fill3+fill3+'</a:fillStyleLst><a:lnStyleLst>'+ln+ln+ln+'</a:lnStyleLst><a:effectStyleLst>'+ef+ef+ef+'</a:effectStyleLst><a:bgFillStyleLst>'+fill3+fill3+fill3+'</a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>';
   }
   function Slide(){this.sp='';this.rels=[];this.id=1;}
   Slide.prototype.rel=function(type,target){var id='rId'+(this.rels.length+2);this.rels.push({id:id,type:type,target:target});return id;};
   Slide.prototype.nid=function(){this.id+=1;return this.id;};
-  Slide.prototype.xml=function(){
-    return XH+'<p:sld xmlns:a="'+NA+'" xmlns:r="'+NR+'" xmlns:p="'+NP+'"><p:cSld><p:spTree>'+GRP+this.sp+'</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>';
-  };
+  Slide.prototype.xml=function(){return XH+'<p:sld xmlns:a="'+NA+'" xmlns:r="'+NR+'" xmlns:p="'+NP+'"><p:cSld><p:spTree>'+GRP+this.sp+'</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>';};
   Slide.prototype.pic=function(media,x,y,w,h,name){
     var r=this.rel(NR+'/image','../media/'+media),id=this.nid();
     this.sp+='<p:pic><p:nvPicPr><p:cNvPr id="'+id+'" name="'+esc(name)+'" descr="'+esc(name)+'"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr>'+
@@ -1183,17 +859,11 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
   };
   Slide.prototype.shape=function(o){
     var id=this.nid(),hl='';
-    if(o.jump){
-      var rid=this.rel(NR+'/slide','slide'+o.jump+'.xml');
-      hl='<a:hlinkClick r:id="'+rid+'" action="ppaction://hlinksldjump" tooltip="'+esc(o.tip||'')+'"/>';
-    }
+    if(o.jump){var rid=this.rel(NR+'/slide','slide'+o.jump+'.xml');hl='<a:hlinkClick r:id="'+rid+'" action="ppaction://hlinksldjump" tooltip="'+esc(o.tip||'')+'"/>';}
     var rot=o.rot?' rot="'+Math.round((((o.rot%360)+360)%360)*60000)+'"':'';
     var fill=o.fill?'<a:solidFill><a:srgbClr val="'+o.fill+'">'+(o.alpha!==undefined?'<a:alpha val="'+Math.round(o.alpha*1000)+'"/>':'')+'</a:srgbClr></a:solidFill>':'<a:noFill/>';
-    var ln=o.line?'<a:ln w="'+emu(o.lw||2)+'"><a:solidFill><a:srgbClr val="'+o.line+'"/></a:solidFill></a:ln>':'<a:ln><a:noFill/></a:ln>';
-    var tx='';
-    if(o.text){
-      tx='<p:txBody><a:bodyPr wrap="square" lIns="45720" tIns="0" rIns="45720" bIns="0" anchor="ctr"/><a:lstStyle/><a:p><a:pPr algn="ctr"/><a:r><a:rPr lang="en-US" sz="'+(o.sz||1400)+'" b="1"><a:solidFill><a:srgbClr val="'+(o.color||'FFFFFF')+'"/></a:solidFill></a:rPr><a:t>'+esc(o.text)+'</a:t></a:r></a:p></p:txBody>';
-    }
+    var ln=o.line?'<a:ln w="'+emu(o.lw||2)+'"><a:solidFill><a:srgbClr val="'+o.line+'"/></a:solidFill></a:ln>':'<a:ln><a:noFill/></a:ln>',tx='';
+    if(o.text)tx='<p:txBody><a:bodyPr wrap="square" lIns="45720" tIns="0" rIns="45720" bIns="0" anchor="ctr"/><a:lstStyle/><a:p><a:pPr algn="ctr"/><a:r><a:rPr lang="en-US" sz="'+(o.sz||1400)+'" b="1"><a:solidFill><a:srgbClr val="'+(o.color||'FFFFFF')+'"/></a:solidFill></a:rPr><a:t>'+esc(o.text)+'</a:t></a:r></a:p></p:txBody>';
     this.sp+='<p:sp><p:nvSpPr><p:cNvPr id="'+id+'" name="'+esc(o.name)+'">'+hl+'</p:cNvPr><p:cNvSpPr/><p:nvPr/></p:nvSpPr>'+
       '<p:spPr><a:xfrm'+rot+'><a:off x="'+emu(o.x)+'" y="'+emu(o.y)+'"/><a:ext cx="'+emu(o.w)+'" cy="'+emu(o.h)+'"/></a:xfrm><a:prstGeom prst="'+(o.geom||'rect')+'"><a:avLst/></a:prstGeom>'+fill+ln+'</p:spPr>'+tx+'</p:sp>';
   };
@@ -1201,31 +871,23 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
     var enc=new TextEncoder(),files=[],N=info.length+1,k,mh=mapH();
     function add(name,str){files.push({name:name,data:enc.encode(str)});}
     var ct=XH+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
-      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
-      '<Default Extension="xml" ContentType="application/xml"/>'+
-      '<Default Extension="png" ContentType="image/png"/>'+
-      '<Default Extension="jpeg" ContentType="image/jpeg"/>'+
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/>'+
       '<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>'+
       '<Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>'+
       '<Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>'+
       '<Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>';
-    for(k=1;k<=N;k++){ct+='<Override PartName="/ppt/slides/slide'+k+'.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>';}
+    for(k=1;k<=N;k++)ct+='<Override PartName="/ppt/slides/slide'+k+'.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>';
     add('[Content_Types].xml',ct+'</Types>');
     add('_rels/.rels',XH+'<Relationships xmlns="'+NREL+'"><Relationship Id="rId1" Type="'+NR+'/officeDocument" Target="ppt/presentation.xml"/></Relationships>');
     var ids='',prel='<Relationship Id="rId1" Type="'+NR+'/slideMaster" Target="slideMasters/slideMaster1.xml"/>';
-    for(k=1;k<=N;k++){
-      ids+='<p:sldId id="'+(255+k)+'" r:id="rId'+(k+1)+'"/>';
-      prel+='<Relationship Id="rId'+(k+1)+'" Type="'+NR+'/slide" Target="slides/slide'+k+'.xml"/>';
-    }
+    for(k=1;k<=N;k++){ids+='<p:sldId id="'+(255+k)+'" r:id="rId'+(k+1)+'"/>';prel+='<Relationship Id="rId'+(k+1)+'" Type="'+NR+'/slide" Target="slides/slide'+k+'.xml"/>';}
     prel+='<Relationship Id="rId'+(N+2)+'" Type="'+NR+'/theme" Target="theme/theme1.xml"/>';
     add('ppt/presentation.xml',XH+'<p:presentation xmlns:a="'+NA+'" xmlns:r="'+NR+'" xmlns:p="'+NP+'"><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>'+ids+'</p:sldIdLst><p:sldSz cx="12192000" cy="6858000"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>');
     add('ppt/_rels/presentation.xml.rels',XH+'<Relationships xmlns="'+NREL+'">'+prel+'</Relationships>');
     add('ppt/slideMasters/slideMaster1.xml',XH+'<p:sldMaster xmlns:a="'+NA+'" xmlns:r="'+NR+'" xmlns:p="'+NP+'"><p:cSld><p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg><p:spTree>'+GRP+'</p:spTree></p:cSld>'+
       '<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>'+
       '<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst></p:sldMaster>');
-    add('ppt/slideMasters/_rels/slideMaster1.xml.rels',XH+'<Relationships xmlns="'+NREL+'">'+
-      '<Relationship Id="rId1" Type="'+NR+'/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>'+
-      '<Relationship Id="rId2" Type="'+NR+'/theme" Target="../theme/theme1.xml"/></Relationships>');
+    add('ppt/slideMasters/_rels/slideMaster1.xml.rels',XH+'<Relationships xmlns="'+NREL+'"><Relationship Id="rId1" Type="'+NR+'/slideLayout" Target="../slideLayouts/slideLayout1.xml"/><Relationship Id="rId2" Type="'+NR+'/theme" Target="../theme/theme1.xml"/></Relationships>');
     add('ppt/slideLayouts/slideLayout1.xml',XH+'<p:sldLayout xmlns:a="'+NA+'" xmlns:r="'+NR+'" xmlns:p="'+NP+'" type="blank" preserve="1"><p:cSld name="Blank"><p:spTree>'+GRP+'</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>');
     add('ppt/slideLayouts/_rels/slideLayout1.xml.rels',XH+'<Relationships xmlns="'+NREL+'"><Relationship Id="rId1" Type="'+NR+'/slideMaster" Target="../slideMasters/slideMaster1.xml"/></Relationships>');
     add('ppt/theme/theme1.xml',themeXml());
@@ -1235,180 +897,95 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
       s.rels.forEach(function(q){r+='<Relationship Id="'+q.id+'" Type="'+q.type+'" Target="'+esc(q.target)+'"/>';});
       add('ppt/slides/_rels/slide'+num+'.xml.rels',r+'</Relationships>');
     }
-    var s1=new Slide();
-    s1.pic('bg1.png',0,0,1920,1080,'Overview background');
-    if(P.map){s1.pic('map.'+P.map.ext,MAPX,MAPY,MAPW,mh,'Plant layout');}
-    s1.pic('labels.png',MAPX,MAPY,MAPW,mh,'Area labels');
+    var s1=new Slide();s1.pic('bg1.png',0,0,1920,1080,'Overview background');if(P.map)s1.pic('map.'+P.map.ext,MAPX,MAPY,MAPW,mh,'Plant layout');s1.pic('labels.png',MAPX,MAPY,MAPW,mh,'Area labels');
     info.forEach(function(x,i){
-      var b=boxes[x.u]; if(!b||b.staged)return;
+      var b=boxes[x.u];if(!b||b.staged)return;
       var w=b.w*MAPW,h=b.h*mh,cx=MAPX+b.x*MAPW+w/2,cy=MAPY+b.y*mh+h/2,ww=Math.max(w,12),hh=Math.max(h,12),col=colorOf(x).slice(1);
       s1.shape({name:'Area '+x.u,x:cx-ww/2,y:cy-hh/2,w:ww,h:hh,rot:b.r||0,fill:col,alpha:42,line:col,lw:2.5,jump:i+2,tip:x.u+' - click to open details'});
     });
-    info.forEach(function(x,j){
-      s1.shape({name:'Row '+x.u,x:X0,y:TY+RH+2+j*RH,w:X1-X0,h:RH,fill:'FFFFFF',alpha:1,jump:j+2,tip:x.u+' - click to open details'});
-    });
-    addSlide(1,s1);
+    info.forEach(function(x,j){s1.shape({name:'Row '+x.u,x:X0,y:TY+RH+2+j*RH,w:X1-X0,h:RH,fill:'FFFFFF',alpha:1,jump:j+2,tip:x.u+' - click to open details'});});addSlide(1,s1);
     info.forEach(function(x,i){
-      var s=new Slide(),L=info.length,pi=(i+L-1)%L,ni=(i+1)%L;
-      s.pic('d'+(i+1)+'.png',0,0,1920,1080,x.u+' detail');
+      var s=new Slide(),L=info.length,pi=(i+L-1)%L,ni=(i+1)%L;s.pic('d'+(i+1)+'.png',0,0,1920,1080,x.u+' detail');
       s.shape({name:'Back to Overview',x:1630,y:26,w:260,h:48,geom:'roundRect',fill:'0B8A8A',text:'Back to Overview',sz:1400,jump:1,tip:'Back to Overview'});
       s.shape({name:'Previous area',x:1370,y:1016,w:250,h:44,geom:'roundRect',fill:'FFFFFF',line:'0B8A8A',lw:2,text:'< Prev: '+info[pi].u,sz:1200,color:'0B5C5C',jump:pi+2,tip:'Go to '+info[pi].u});
-      s.shape({name:'Next area',x:1640,y:1016,w:250,h:44,geom:'roundRect',fill:'FFFFFF',line:'0B8A8A',lw:2,text:'Next: '+info[ni].u+' >',sz:1200,color:'0B5C5C',jump:ni+2,tip:'Go to '+info[ni].u});
-      addSlide(i+2,s);
+      s.shape({name:'Next area',x:1640,y:1016,w:250,h:44,geom:'roundRect',fill:'FFFFFF',line:'0B8A8A',lw:2,text:'Next: '+info[ni].u+' >',sz:1200,color:'0B5C5C',jump:ni+2,tip:'Go to '+info[ni].u});addSlide(i+2,s);
     });
-    files.push({name:'ppt/media/bg1.png',data:P.bg});
-    files.push({name:'ppt/media/labels.png',data:P.lbl});
-    if(P.map){files.push({name:'ppt/media/map.'+P.map.ext,data:P.map.b});}
-    P.det.forEach(function(d,i){files.push({name:'ppt/media/d'+(i+1)+'.png',data:d});});
-    return zipStore(files);
+    files.push({name:'ppt/media/bg1.png',data:P.bg});files.push({name:'ppt/media/labels.png',data:P.lbl});if(P.map)files.push({name:'ppt/media/map.'+P.map.ext,data:P.map.b});
+    P.det.forEach(function(d,i){files.push({name:'ppt/media/d'+(i+1)+'.png',data:d});});return zipStore(files);
   }
   function runExport(){
     var btnE=document.getElementById('bExp'),msg=document.getElementById('expMsg'),parts={det:[],map:null},failed=false;
     btnE.disabled=true;msg.style.color='#667';msg.textContent='Building PowerPoint ('+(info.length+1)+' slides)...';
     mapBytes().then(function(m){parts.map=m;mapCache=m;return cvBytes(renderOverviewBg());})
-    .then(function(b){parts.bg=b;return cvBytes(renderLabels());})
-    .then(function(b){parts.lbl=b;return seq(info,function(x){return cvBytes(renderDetail(x)).then(function(d){parts.det.push(d);});});})
-    .then(function(){
-      var zip=buildPptx(parts);
-      var out=new Blob([zip],{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'});
-      var a=document.createElement('a');
-      a.href=URL.createObjectURL(out);a.download='LSPE_Area_Dashboard.pptx';
-      document.body.appendChild(a);a.click();
-      setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(a.href);},2000);
-      if(parts.map){
-        msg.style.color='#2e7d32';
-        msg.textContent='PowerPoint created with the plan image: 1 overview + '+info.length+' detail slides. Open it in Slide Show mode to use the links.';
-      }else{
-        msg.style.color='#8a5a00';
-        msg.textContent='PowerPoint created, but the plan image could not be read (the selected file may not be a valid image), so slide 1 shows a grey placeholder. Press "Choose Plan Image", select LSPE.png and export again.';
-      }
-    }).catch(function(err){
-      failed=true;
-      msg.style.color='#c62828';
-      msg.textContent='Export failed: '+String(err&&err.message?err.message:err);
-    }).then(function(){
-      btnE.disabled=false;
-      if(!failed){setTimeout(function(){msg.textContent='';},15000);}
-    });
+      .then(function(b){parts.bg=b;return cvBytes(renderLabels());})
+      .then(function(b){parts.lbl=b;return seq(info,function(x){return cvBytes(renderDetail(x)).then(function(d){parts.det.push(d);});});})
+      .then(function(){
+        var zip=buildPptx(parts),out=new Blob([zip],{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'}),a=document.createElement('a');
+        a.href=URL.createObjectURL(out);a.download='LSPE_Area_Dashboard.pptx';document.body.appendChild(a);a.click();
+        setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(a.href);},2000);
+        if(parts.map){msg.style.color='#2e7d32';msg.textContent='PowerPoint created with the plan image: 1 overview + '+info.length+' detail slides. Open it in Slide Show mode to use the links.';}
+        else{msg.style.color='#8a5a00';msg.textContent='PowerPoint created, but the plan image could not be read (the selected file may not be a valid image), so slide 1 shows a grey placeholder. Press "Choose Plan Image", select LSPE.png and export again.';}
+      }).catch(function(err){failed=true;msg.style.color='#c62828';msg.textContent='Export failed: '+String(err&&err.message?err.message:err);})
+      .then(function(){btnE.disabled=false;if(!failed)setTimeout(function(){msg.textContent='';},15000);});
   }
   document.getElementById('bExp').onclick=function(){
     var msg=document.getElementById('expMsg');
-    if(!pickedFile&&mapCache===null){
-      pendingExport='pptx';
-      msg.style.color='#8a5a00';
-      msg.textContent='The plan image cannot be read automatically. Select LSPE.png in the window that opens; the export continues by itself.';
-      document.getElementById('fi').click();
-      return;
-    }
-    runExport();
+    if(!pickedFile&&mapCache===null){pendingExport='pptx';msg.style.color='#8a5a00';msg.textContent='The plan image cannot be read automatically. Select LSPE.png in the window that opens; the export continues by itself.';document.getElementById('fi').click();return;}runExport();
   };
-  // ================= Export HTML (original functions retained) =================
-  function blobToDataUrl(blob){
-    return new Promise(function(res,rej){
-      var fr=new FileReader();
-      fr.onload=function(){res(fr.result);};
-      fr.onerror=function(){rej(fr.error||new Error('Could not read the image'));};
-      fr.readAsDataURL(blob);
-    });
-  }
+  // Export HTML: original image/library embedding and current-frame persistence retained.
+  function blobToDataUrl(blob){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(fr.result);};fr.onerror=function(){rej(fr.error||new Error('Could not read the image'));};fr.readAsDataURL(blob);});}
   function chartSource(){
-    var el=document.getElementById('lspChart');
-    if(el&&el.textContent&&el.textContent.length>1000){return Promise.resolve(el.textContent);}
+    var el=document.getElementById('lspChart');if(el&&el.textContent&&el.textContent.length>1000)return Promise.resolve(el.textContent);
     return fetch('/static/libraries/chart.js/4.5.1/chart.umd.js',{credentials:'same-origin'})
-      .then(function(r){if(!r.ok){throw new Error('HTTP '+r.status);}return r.text();})
-      .then(function(t){if(!t||t.length<1000){throw new Error('too short');}return t;})
-      .catch(function(){return null;});
+      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
+      .then(function(t){if(!t||t.length<1000)throw new Error('too short');return t;}).catch(function(){return null;});
   }
   function cleanClone(root,dataUrl){
     function q(id){return root.querySelector('#'+id);}
-    q('mapimg').setAttribute('src',dataUrl);
-    q('editbar').classList.remove('show');
-    q('stage').classList.remove('edit','draw','move');
-    q('bEdit').classList.remove('on');q('bEdit').textContent='Draw Area Mode';
-    q('bDraw').classList.add('on');q('bMove').classList.remove('on');
-    q('bReset').textContent='Clear all';
-    ['ov','chips','checks','panel','scNote','expMsg','cnt','jmsg','editHint','selArea','jtxt'].forEach(function(id){var e=q(id);if(e){e.innerHTML='';}});
+    q('mapimg').setAttribute('src',dataUrl);q('editbar').classList.remove('show');q('stage').classList.remove('edit','draw','move');
+    q('bEdit').classList.remove('on');q('bEdit').textContent='Draw Area Mode';q('bDraw').classList.add('on');q('bMove').classList.remove('on');q('bReset').textContent='Clear all';
+    ['ov','chips','checks','panel','scNote','expMsg','cnt','jmsg','editHint','selArea','jtxt'].forEach(function(id){var e=q(id);if(e)e.innerHTML='';});
     q('scBox').innerHTML='<div class="hint">Drawing chart...</div>';
-    ['stageWarn','imgfail','lspLogo','lspSvg'].forEach(function(id){var e=q(id);if(e){e.removeAttribute('style');}});
-    ['bExp','bExpH'].forEach(function(id){var e=q(id);if(e){e.removeAttribute('disabled');}});
-    return root;
+    ['stageWarn','imgfail','lspLogo','lspSvg'].forEach(function(id){var e=q(id);if(e)e.removeAttribute('style');});
+    ['bExp','bExpH'].forEach(function(id){var e=q(id);if(e)e.removeAttribute('disabled');});return root;
   }
   function runHtmlExport(){
     var btn=document.getElementById('bExpH'),msg=document.getElementById('expMsg'),failed=false;
-    var root=null,css='',mainSrc='',scSrc='',dataUrl='',chartSrc=null,sizeMB='';
-    var OS='<'+'script',CS='<'+'/script>';
+    var root=null,css='',mainSrc='',scSrc='',dataUrl='',chartSrc=null,sizeMB='',OS='<'+'script',CS='<'+'/script>';
     function safe(t){return String(t).split('</'+'script').join('<\\/'+'script');}
     btn.disabled=true;msg.style.color='#667';msg.textContent='Building HTML file...';
     try{
       var rootEl=document.getElementById('lspRoot'),cssEl=document.getElementById('lspCss'),mainEl=document.getElementById('lspMain'),scEl=document.getElementById('lspScv');
-      if(!rootEl||!cssEl||!mainEl||!scEl){throw new Error('page source parts not found');}
-      root=rootEl.cloneNode(true);
-      css=cssEl.textContent;mainSrc=mainEl.textContent;scSrc=scEl.textContent;
-      if(!css||!mainSrc||!scSrc){throw new Error('page source is empty');}
-    }catch(e0){
-      msg.style.color='#c62828';msg.textContent='HTML export failed: '+String(e0&&e0.message?e0.message:e0);btn.disabled=false;return;
-    }
+      if(!rootEl||!cssEl||!mainEl||!scEl)throw new Error('page source parts not found');
+      root=rootEl.cloneNode(true);css=cssEl.textContent;mainSrc=mainEl.textContent;scSrc=scEl.textContent;
+      if(!css||!mainSrc||!scSrc)throw new Error('page source is empty');
+    }catch(e0){msg.style.color='#c62828';msg.textContent='HTML export failed: '+String(e0&&e0.message?e0.message:e0);btn.disabled=false;return;}
     mapBytes().then(function(m){
-      if(!m){var er=new Error('no plan image');er.noImg=true;throw er;}
-      mapCache=m;
-      return blobToDataUrl(new Blob([m.b],{type:'image/'+m.ext}));
-    }).then(function(du){
-      dataUrl=du;return chartSource();
-    }).then(function(cs){
-      chartSrc=cs;
-      cleanClone(root,dataUrl);
+      if(!m){var er=new Error('no plan image');er.noImg=true;throw er;}mapCache=m;return blobToDataUrl(new Blob([m.b],{type:'image/'+m.ext}));
+    }).then(function(du){dataUrl=du;return chartSource();}).then(function(cs){
+      chartSrc=cs;cleanClone(root,dataUrl);
       var html='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LSPE Area Dashboard</title>'+
         '<style id="lspCss">'+css+'\nbody{margin:0;background:#fff}</style></head><body>'+root.outerHTML+
         (chartSrc?OS+' id="lspChart">'+safe(chartSrc)+CS:OS+' id="lspChart" src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.js">'+CS)+
-        OS+'>window.LSP_INIT_BOXES='+JSON.stringify(boxes)+';'+CS+
-        OS+' id="lspMain">'+safe(mainSrc)+CS+
-        OS+' id="lspScv">'+safe(scSrc)+CS+
-        '</body></html>';
-      var out=new Blob([html],{type:'text/html;charset=utf-8'});
-      sizeMB=(out.size/1048576).toFixed(1);
-      var a=document.createElement('a');
-      a.href=URL.createObjectURL(out);a.download='LSPE_Area_Dashboard.html';
-      document.body.appendChild(a);a.click();
+        OS+'>window.LSP_INIT_BOXES='+JSON.stringify(boxes)+';'+CS+OS+' id="lspMain">'+safe(mainSrc)+CS+OS+' id="lspScv">'+safe(scSrc)+CS+'</body></html>';
+      var out=new Blob([html],{type:'text/html;charset=utf-8'});sizeMB=(out.size/1048576).toFixed(1);
+      var a=document.createElement('a');a.href=URL.createObjectURL(out);a.download='LSPE_Area_Dashboard.html';document.body.appendChild(a);a.click();
       setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(a.href);},2000);
-      if(chartSrc){
-        msg.style.color='#2e7d32';
-        msg.textContent='HTML file created ('+sizeMB+' MB) with the plan image and the current frames. Send LSPE_Area_Dashboard.html to others; they open it in a browser.';
-      }else{
-        msg.style.color='#8a5a00';
-        msg.textContent='HTML file created ('+sizeMB+' MB) with the plan image and the current frames, but Chart.js could not be embedded: the area detail chart in that file needs an internet connection.';
-      }
+      if(chartSrc){msg.style.color='#2e7d32';msg.textContent='HTML file created ('+sizeMB+' MB) with the plan image and the current frames. Send LSPE_Area_Dashboard.html to others; they open it in a browser.';}
+      else{msg.style.color='#8a5a00';msg.textContent='HTML file created ('+sizeMB+' MB) with the plan image and the current frames, but Chart.js could not be embedded: the area detail chart in that file needs an internet connection.';}
     }).catch(function(err){
-      failed=true;
-      if(err&&err.noImg){
-        msg.style.color='#c62828';
-        msg.textContent='No HTML file created: the plan image cannot be read. Press "Choose Plan Image", select LSPE.png, then press "Export HTML" again.';
-      }else{
-        msg.style.color='#c62828';
-        msg.textContent='HTML export failed: '+String(err&&err.message?err.message:err);
-      }
-    }).then(function(){
-      btn.disabled=false;
-      if(!failed){setTimeout(function(){msg.textContent='';},15000);}
-    });
+      failed=true;msg.style.color='#c62828';
+      if(err&&err.noImg)msg.textContent='No HTML file created: the plan image cannot be read. Press "Choose Plan Image", select LSPE.png, then press "Export HTML" again.';
+      else msg.textContent='HTML export failed: '+String(err&&err.message?err.message:err);
+    }).then(function(){btn.disabled=false;if(!failed)setTimeout(function(){msg.textContent='';},15000);});
   }
   document.getElementById('bExpH').onclick=function(){
     var msg=document.getElementById('expMsg');
-    if(!pickedFile&&mapCache===null){
-      pendingExport='html';
-      msg.style.color='#8a5a00';
-      msg.textContent='The plan image cannot be read automatically. Select LSPE.png in the window that opens; the HTML export continues by itself.';
-      document.getElementById('fi').click();
-      return;
-    }
-    runHtmlExport();
+    if(!pickedFile&&mapCache===null){pendingExport='html';msg.style.color='#8a5a00';msg.textContent='The plan image cannot be read automatically. Select LSPE.png in the window that opens; the HTML export continues by itself.';document.getElementById('fi').click();return;}runHtmlExport();
   };
-  if(window.LSP_INIT_BOXES&&img.complete&&img.naturalWidth){img.onload();}
+  if(window.LSP_INIT_BOXES&&img.complete&&img.naturalWidth)img.onload();
   checks();refreshAll();overall();
-  var rt;
-  window.addEventListener('resize',function(){
-    clearTimeout(rt);
-    rt=setTimeout(function(){drawMap();if(chart){chart.resize();}},150);
-  });
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){drawMap();if(chart)chart.resize();},150);});
 })();
 </script><script id="lspScv">
 (function(){
@@ -1418,47 +995,37 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
   function fdt(d){return d.getDate()+' '+MON[d.getMonth()]+' '+String(d.getFullYear()).slice(2);}
   function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
   function draw(){
-    var box=$('scBox'); if(!box)return;
+    var box=$('scBox');if(!box)return;
     try{
       var SC=window.LSP_SC3||window.LSP_SC;
-      if(!SC){
-        box.innerHTML='<div class="hint neg">No S-curve data: '+(window.LSP_SC_ERR||'the main script stopped before calculating')+'</div>';
-        return;
-      }
-      var HAS3=!!SC.L3;
-      var CUT=SC.cut,n=SC.days.length,ci=SC.ci;
+      if(!SC){box.innerHTML='<div class="hint neg">No S-curve data: '+(window.LSP_SC_ERR||'the main script stopped before calculating')+'</div>';return;}
+      var HAS3=!!SC.L3,CUT=SC.cut,n=SC.days.length,ci=SC.ci;
       var Wd=(box.clientWidth>=320)?box.clientWidth:1000,Ht=300,ml=58,mr=18,mt=12,mb=34,pw=Wd-ml-mr,ph=Ht-mt-mb;
-      function X(i){return ml+i/(n-1)*pw;}
-      function Y(v){return mt+ph-v/SC.ymax*ph;}
+      function X(i){return ml+i/(n-1)*pw;}function Y(v){return mt+ph-v/SC.ymax*ph;}
       var note=$('scNote');
       if(note&&ci>=0&&ci<n){
         var nt='At cut-off '+fdt(CUT)+': Actual <b>'+fmt(SC.A[ci],0)+' DI ('+fmt(SC.A[ci]/SC.tot*100,1)+'%)</b> | Plan <b>'+fmt(SC.P[ci],0)+' DI ('+fmt(SC.P[ci]/SC.tot*100,1)+'%)</b>';
-        if(HAS3){nt+=' | L3 plan <b>'+fmt(SC.L3[ci],0)+' DI ('+fmt(SC.L3[ci]/SC.l3tot*100,1)+'% of L3 total '+fmt(SC.l3tot,0)+')</b>';}
+        if(HAS3)nt+=' | L3 plan <b>'+fmt(SC.L3[ci],0)+' DI ('+fmt(SC.L3[ci]/SC.l3tot*100,1)+'% of L3 total '+fmt(SC.l3tot,0)+')</b>';
         nt+=' | Total DI '+fmt(SC.tot,0)+' (incl. manual TANK A, TANK B, BOG, FLARE) | Plan = sum of the daily plan of all areas, spread evenly from start to finish';
-        if(HAS3){nt+=' | L3 plan = weekly cumulative plan of 13 areas from the Level 3 table (week ending Saturday), summed and joined with straight lines; its total is close to the Total DI above (about 100 DI higher, from small differences in some areas)';}
-        nt+=' | drawn from '+n+' days ('+fdt(SC.days[0])+' to '+fdt(SC.days[n-1])+')';
-        note.innerHTML=nt;
+        if(HAS3)nt+=' | L3 plan = weekly cumulative plan of 13 areas from the Level 3 table (week ending Saturday), summed and joined with straight lines; its total is close to the Total DI above (about 100 DI higher, from small differences in some areas)';
+        nt+=' | drawn from '+n+' days ('+fdt(SC.days[0])+' to '+fdt(SC.days[n-1])+')';note.innerHTML=nt;
       }
-      var h='<svg id="scSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+Wd+' '+Ht+'" preserveAspectRatio="xMinYMid meet" style="display:block;width:100%;height:'+Ht+'px;font-family:system-ui,sans-serif">';
-      var v,k,j;
+      var h='<svg id="scSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+Wd+' '+Ht+'" preserveAspectRatio="xMinYMid meet" style="display:block;width:100%;height:'+Ht+'px;font-family:system-ui,sans-serif">',v,k,j;
       for(k=0;k<=12&&k*SC.step<=SC.ymax+0.1;k++){
-        v=k*SC.step;
-        h+='<line x1="'+ml+'" x2="'+(Wd-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e3eeee" stroke-width="1"/>';
+        v=k*SC.step;h+='<line x1="'+ml+'" x2="'+(Wd-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e3eeee" stroke-width="1"/>';
         h+='<text x="'+(ml-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="#667">'+fmt(v,0)+'</text>';
       }
       SC.days.forEach(function(d,i){
-        if(d.getDate()===1){
-          h+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="'+mt+'" y2="'+(mt+ph)+'" stroke="#eef4f4" stroke-width="1"/>';
-          h+='<text x="'+X(i)+'" y="'+(Ht-12)+'" text-anchor="middle" font-size="11" fill="#667">'+MON[d.getMonth()]+' '+String(d.getFullYear()).slice(2)+'</text>';
-        }
+        if(d.getDate()===1){h+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="'+mt+'" y2="'+(mt+ph)+'" stroke="#eef4f4" stroke-width="1"/>';
+          h+='<text x="'+X(i)+'" y="'+(Ht-12)+'" text-anchor="middle" font-size="11" fill="#667">'+MON[d.getMonth()]+' '+String(d.getFullYear()).slice(2)+'</text>';}
       });
       h+='<line x1="'+ml+'" x2="'+(Wd-mr)+'" y1="'+(mt+ph)+'" y2="'+(mt+ph)+'" stroke="#9bb" stroke-width="1"/>';
       var pp='',aa='',ll='';
-      for(j=0;j<n;j++){pp+=(j?'L':'M')+X(j).toFixed(1)+' '+Y(SC.P[j]).toFixed(1)+' ';}
-      if(HAS3){for(j=0;j<n;j++){ll+=(j?'L':'M')+X(j).toFixed(1)+' '+Y(SC.L3[j]).toFixed(1)+' ';}}
-      for(j=0;j<=ci&&j<n;j++){aa+=(j?'L':'M')+X(j).toFixed(1)+' '+Y(SC.A[j]).toFixed(1)+' ';}
+      for(j=0;j<n;j++)pp+=(j?'L':'M')+X(j).toFixed(1)+' '+Y(SC.P[j]).toFixed(1)+' ';
+      if(HAS3)for(j=0;j<n;j++)ll+=(j?'L':'M')+X(j).toFixed(1)+' '+Y(SC.L3[j]).toFixed(1)+' ';
+      for(j=0;j<=ci&&j<n;j++)aa+=(j?'L':'M')+X(j).toFixed(1)+' '+Y(SC.A[j]).toFixed(1)+' ';
       h+='<path d="'+pp+'" fill="none" stroke="#e07b00" stroke-width="2" stroke-dasharray="6 4"/>';
-      if(HAS3){h+='<path d="'+ll+'" fill="none" stroke="#7b1fa2" stroke-width="2" stroke-dasharray="9 3 2 3"/>';}
+      if(HAS3)h+='<path d="'+ll+'" fill="none" stroke="#7b1fa2" stroke-width="2" stroke-dasharray="9 3 2 3"/>';
       h+='<path d="'+aa+'" fill="none" stroke="#0b8a8a" stroke-width="2.8" stroke-linejoin="round"/>';
       if(ci>=0&&ci<n){
         h+='<line x1="'+X(ci)+'" x2="'+X(ci)+'" y1="'+mt+'" y2="'+(mt+ph)+'" stroke="#0b5c5c" stroke-width="1" stroke-dasharray="3 3"/>';
@@ -1467,32 +1034,22 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
         h+='<text x="'+(lx+off)+'" y="'+(mt+12)+'" text-anchor="'+anc+'" font-size="11" font-weight="700" fill="#0b5c5c">Cut-off '+fdt(CUT)+'</text>';
       }
       h+='<line id="scHv" x1="0" x2="0" y1="'+mt+'" y2="'+(mt+ph)+'" stroke="#667" stroke-width="1" style="display:none"/>';
-      h+='<rect id="scHit" x="'+ml+'" y="'+mt+'" width="'+pw+'" height="'+ph+'" fill="transparent"/>';
-      h+='</svg><div class="sctip" id="scTip"></div>';
-      box.innerHTML=h;
+      h+='<rect id="scHit" x="'+ml+'" y="'+mt+'" width="'+pw+'" height="'+ph+'" fill="transparent"/></svg><div class="sctip" id="scTip"></div>';box.innerHTML=h;
       var svgEl=$('scSvg'),hit=$('scHit'),hv=$('scHv'),tip=$('scTip');
       hit.addEventListener('mousemove',function(e){
-        var r=svgEl.getBoundingClientRect(),sx=r.width/Wd,mx=(e.clientX-r.left)/sx;
-        var i=clamp(Math.round((mx-ml)/pw*(n-1)),0,n-1);
+        var r=svgEl.getBoundingClientRect(),sx=r.width/Wd,mx=(e.clientX-r.left)/sx,i=clamp(Math.round((mx-ml)/pw*(n-1)),0,n-1);
         hv.setAttribute('x1',X(i));hv.setAttribute('x2',X(i));hv.style.display='block';
         var t='<b>'+fdt(SC.days[i])+'</b>';
-        if(SC.A[i]!==null){t+='<br>Actual: '+fmt(SC.A[i],0)+' DI ('+fmt(SC.A[i]/SC.tot*100,1)+'%)';}
+        if(SC.A[i]!==null)t+='<br>Actual: '+fmt(SC.A[i],0)+' DI ('+fmt(SC.A[i]/SC.tot*100,1)+'%)';
         t+='<br>Plan: '+fmt(SC.P[i],0)+' DI ('+fmt(SC.P[i]/SC.tot*100,1)+'%)';
-        if(HAS3){t+='<br>L3 plan: '+fmt(SC.L3[i],0)+' DI ('+fmt(SC.L3[i]/SC.l3tot*100,1)+'% of L3 total)';}
-        tip.innerHTML=t;tip.style.display='block';
-        var tx=X(i)*sx+12;
-        if(tx+tip.offsetWidth>r.width)tx=X(i)*sx-tip.offsetWidth-12;
+        if(HAS3)t+='<br>L3 plan: '+fmt(SC.L3[i],0)+' DI ('+fmt(SC.L3[i]/SC.l3tot*100,1)+'% of L3 total)';
+        tip.innerHTML=t;tip.style.display='block';var tx=X(i)*sx+12;if(tx+tip.offsetWidth>r.width)tx=X(i)*sx-tip.offsetWidth-12;
         tip.style.left=Math.max(tx,0)+'px';tip.style.top='24px';
       });
       hit.addEventListener('mouseleave',function(){hv.style.display='none';tip.style.display='none';});
-    }catch(err){
-      box.innerHTML='<div class="hint neg">Failed to draw S-curve: '+String(err&&err.message?err.message:err)+'</div>';
-    }
+    }catch(err){box.innerHTML='<div class="hint neg">Failed to draw S-curve: '+String(err&&err.message?err.message:err)+'</div>';}
   }
-  draw();
-  window.addEventListener('load',draw);
-  setTimeout(draw,400);
-  var rt2;
-  window.addEventListener('resize',function(){clearTimeout(rt2);rt2=setTimeout(draw,150);});
+  draw();window.addEventListener('load',draw);setTimeout(draw,400);
+  var rt2;window.addEventListener('resize',function(){clearTimeout(rt2);rt2=setTimeout(draw,150);});
 })();
 </script></body></html>
