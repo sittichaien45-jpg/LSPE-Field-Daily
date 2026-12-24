@@ -62,7 +62,7 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
     <div class="t">
       <div class="eb">Project</div>
       <h1>MATERIAL TANKS CONSTRUCTION WORK</h1>
-      <div class="sub">Area Dashboard: Piping Fit-up &amp; Welding DI | WELD CAT = F, TYPE = PIPE, UNIT not blank | Actual counted by Welding date | Cut-off 20 Dec 2026</div>
+      <div class="sub">Area Dashboard: Piping Fit-up &amp; Welding DI | WELD CAT = F, TYPE = PIPE, UNIT not blank | Actual counted by Welding date | Cut-off 22 Dec 2026</div>
     </div>
   </div>
   <div class="warn" id="stageWarn">
@@ -148,37 +148,36 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
     "TANK B":{x:0.5828,y:0.6746,w:0.0821,h:0.0572,r:36},
     "BOG":{x:0.5252,y:0.792,w:0.0753,h:0.0551,r:34.8}
   };
-  // Actual DI recalculated for the full period from file (16), cut-off 20 Dec 2026.
   var raw={
     "Unit 18":{"11-15":36,"11-16":40,"11-17":36,"11-18":8,"11-20":8,"11-22":36,"11-24":44,"11-25":36,"11-26":16,"11-27":24,"11-28":32,"11-29":44,"11-30":24,"12-01":24,"12-02":24,"12-03":32,"12-04":34.75,"12-05":23.25,"12-06":56,"12-07":56,"12-09":64.75,"12-10":22.5,"12-15":36,"12-16":7.5,"12-19":3.75},
     "Unit 50-1":{"07-13":8,"07-14":34,"07-15":8,"07-16":56,"07-17":18,"07-18":46,"07-20":80,"07-21":70,"07-22":36,"07-23":46,"07-24":46,"07-25":46,"07-27":36,"07-28":18,"07-29":46,"07-30":46,"08-01":28,"08-04":28,"08-05":16,"08-07":28,"08-08":28,"08-17":8,"08-18":8,"08-19":16,"08-20":8,"09-03":28,"09-04":28,"09-11":28,"09-15":28,"09-21":28,"09-22":28,"09-23":18,"09-24":34,"09-28":26,"09-29":8,"10-01":18,"10-02":16,"10-03":36,"10-05":28,"10-06":64,"10-09":8,"10-12":28,"10-13":28,"10-17":28,"10-18":28,"10-20":12,"10-21":6,"10-26":8,"10-27":26.25,"10-28":11,"11-07":6.25,"11-08":36,"11-09":28,"11-11":9.25,"11-26":79.5,"11-27":44,"11-28":36,"11-30":34,"12-01":8,"12-02":56,"12-03":12},
-    "Unit 50-2":{"11-09":40,"11-10":32,"11-11":20,"11-12":8,"11-13":20,"11-14":28,"11-15":32,"11-16":32,"11-17":24,"11-18":28,"11-19":24,"11-20":56,"11-21":12,"11-23":8,"11-25":32,"11-26":12,"11-27":40,"11-28":28,"11-30":8,"12-01":32,"12-02":32,"12-03":8,"12-04":72,"12-05":32,"12-06":48,"12-07":53.5,"12-08":36.5,"12-09":24,"12-10":32,"12-11":41.5,"12-13":78.5,"12-14":24,"12-15":46,"12-16":16,"12-17":28,"12-18":20,"12-19":20,"12-20":18},
+    "Unit 50-2":{"11-09":40,"11-10":32,"11-11":20,"11-12":8,"11-13":20,"11-14":28,"11-15":32,"11-16":32,"11-17":24,"11-18":28,"11-19":24,"11-20":56,"11-21":12,"11-23":8,"11-25":32,"11-26":12,"11-27":40,"11-28":28,"11-30":8,"12-01":32,"12-02":32,"12-03":8,"12-04":72,"12-05":32,"12-06":48,"12-07":53.5,"12-08":36.5,"12-09":24,"12-10":32,"12-11":41.5,"12-13":78.5,"12-14":24,"12-15":46,"12-16":16,"12-17":28,"12-18":28,"12-19":20,"12-20":18,"12-22":8},
     "Unit 51-1":{"07-16":8,"07-29":12,"07-30":8,"08-01":12,"08-03":8,"08-04":12,"08-05":8,"08-06":12,"08-10":8,"08-19":0.75,"09-04":12,"09-06":12,"09-07":9.75,"09-10":27.75,"09-11":4.5,"09-12":17.5,"09-16":8,"09-17":20,"10-09":8},
-    "Unit 51-2":{"08-15":20,"08-18":8,"08-19":20,"08-20":12,"09-03":12,"09-11":0.75,"09-19":12,"09-21":20,"09-22":8,"09-23":12,"09-24":8,"09-25":20,"09-26":8,"10-01":12,"10-02":8,"10-03":20,"10-06":16,"10-07":12,"10-08":40,"10-09":20,"10-10":20,"10-11":32,"10-12":20,"10-13":32,"10-14":40,"10-15":8,"10-16":20,"10-17":24,"10-21":40,"10-22":40,"10-23":12,"10-24":40,"10-26":36,"10-27":68,"10-28":40,"10-29":8,"10-30":20,"11-01":40,"11-02":16,"11-03":12,"11-04":44,"11-05":40,"11-08":28,"11-09":28,"11-10":28,"11-11":24,"11-12":36,"11-13":12,"11-14":28,"11-15":40,"11-16":24,"11-17":12,"11-18":36,"11-19":12,"11-27":20,"11-28":20,"11-29":56,"11-30":28,"12-01":26,"12-02":18,"12-03":0.75},
-    "Unit 72-1":{"10-05":8,"10-06":18,"10-07":18,"10-08":36,"10-09":36,"10-10":18,"10-11":36,"10-12":26,"10-13":34,"10-14":28,"10-15":28,"10-16":18,"10-17":26,"10-18":26,"10-19":28,"10-23":90,"10-26":18,"10-31":8,"11-01":32,"11-06":18,"11-07":44,"11-09":36,"11-10":18,"11-11":72,"11-12":18,"11-13":72,"11-14":18,"11-15":46,"11-16":8,"11-18":36,"11-20":54,"11-21":18,"11-23":28,"11-24":28,"11-25":36,"11-26":16,"11-27":28,"11-28":28,"11-30":28,"12-01":28,"12-03":28,"12-11":8,"12-12":28,"12-13":64,"12-14":72,"12-15":100,"12-16":92,"12-17":90,"12-18":90,"12-19":62,"12-20":54},
+    "Unit 51-2":{"08-15":20,"08-18":8,"08-19":20,"08-20":12,"09-03":12,"09-11":0.75,"09-19":12,"09-21":20,"09-22":8,"09-23":12,"09-24":8,"09-25":20,"09-26":8,"10-01":12,"10-02":8,"10-03":20,"10-06":16,"10-07":12,"10-08":40,"10-09":20,"10-10":20,"10-11":32,"10-12":20,"10-13":32,"10-14":40,"10-15":8,"10-16":20,"10-17":24,"10-21":40,"10-22":40,"10-23":12,"10-24":40,"10-26":36,"10-27":68,"10-28":40,"10-29":8,"10-30":20,"11-01":40,"11-02":16,"11-03":12,"11-04":44,"11-05":40,"11-08":28,"11-09":28,"11-10":28,"11-11":24,"11-12":36,"11-13":12,"11-14":28,"11-15":40,"11-16":24,"11-17":12,"11-18":36,"11-19":12,"11-27":20,"11-28":20,"11-29":56,"11-30":28,"12-01":26,"12-02":18,"12-03":0.75,"12-22":6.75},
+    "Unit 72-1":{"10-05":8,"10-06":18,"10-07":18,"10-08":36,"10-09":36,"10-10":18,"10-11":36,"10-12":26,"10-13":34,"10-14":28,"10-15":28,"10-16":18,"10-17":26,"10-18":26,"10-19":28,"10-23":90,"10-26":18,"10-31":8,"11-01":32,"11-06":18,"11-07":44,"11-09":36,"11-10":18,"11-11":72,"11-12":18,"11-13":72,"11-14":18,"11-15":46,"11-16":8,"11-18":36,"11-20":54,"11-21":18,"11-23":28,"11-24":28,"11-25":36,"11-26":16,"11-27":28,"11-28":28,"11-30":28,"12-01":28,"12-03":28,"12-11":8,"12-12":28,"12-13":64,"12-14":72,"12-15":100,"12-16":92,"12-17":90,"12-18":90,"12-19":62,"12-20":54,"12-21":78,"12-22":28},
     "Unit 72-2":{"11-22":24,"11-26":8,"11-28":12,"11-29":24,"11-30":12,"12-05":16,"12-06":8},
     "Unit 72-3":{"12-08":72,"12-09":90,"12-10":54,"12-11":18,"12-12":18},
-    "Unit 72-4":{"10-24":36,"10-26":72,"10-27":40,"10-28":94,"10-29":58,"10-30":84,"10-31":50,"11-01":58,"11-02":28,"11-03":46,"11-04":32,"11-05":46,"11-06":9,"11-08":16,"11-09":18,"11-10":12,"11-12":36,"11-22":24,"11-23":16,"11-24":24,"11-27":40,"11-28":16,"11-29":24,"11-30":34,"12-01":16,"12-04":32,"12-06":16,"12-10":8,"12-11":30,"12-12":9,"12-15":6,"12-17":35,"12-18":3},
+    "Unit 72-4":{"10-24":36,"10-26":72,"10-27":40,"10-28":94,"10-29":58,"10-30":84,"10-31":50,"11-01":58,"11-02":28,"11-03":46,"11-04":32,"11-05":46,"11-06":9,"11-08":16,"11-09":18,"11-10":12,"11-12":36,"11-22":24,"11-23":16,"11-24":24,"11-27":40,"11-28":16,"11-29":24,"11-30":34,"12-01":16,"12-04":32,"12-06":16,"12-10":8,"12-11":30,"12-12":9,"12-15":6,"12-17":35,"12-18":3,"12-21":19,"12-22":58},
     "FLARE":{"10-23":30,"10-24":9,"10-26":3,"10-27":30,"10-28":16,"10-30":54,"10-31":46,"11-02":46,"11-03":24,"11-04":30,"11-06":60,"11-07":30,"11-08":60,"11-09":30,"11-10":46,"11-14":1,"11-17":30,"11-18":30,"11-19":38,"11-20":30,"11-21":7,"11-23":8,"11-25":21,"11-26":40,"11-27":16,"11-28":8,"11-29":30,"11-30":8,"12-02":60,"12-03":24,"12-04":30,"12-05":70,"12-06":91,"12-07":90,"12-08":60,"12-10":30,"12-14":7},
-    "TANK A":{"11-08":12,"11-20":6,"11-26":12,"11-28":2,"12-02":16,"12-04":12,"12-05":20,"12-06":40,"12-07":32,"12-08":30,"12-09":18,"12-10":8,"12-11":20,"12-12":36,"12-13":54,"12-14":40,"12-15":32,"12-16":80,"12-17":72,"12-18":66,"12-19":68,"12-20":77},
+    "TANK A":{"11-08":12,"11-20":6,"11-26":12,"11-28":2,"12-02":16,"12-04":12,"12-05":20,"12-06":40,"12-07":32,"12-08":30,"12-09":18,"12-10":8,"12-11":20,"12-12":36,"12-13":54,"12-14":40,"12-15":32,"12-16":80,"12-17":72,"12-18":66,"12-19":68,"12-20":77,"12-21":62,"12-22":66},
     "TANK B":{"11-26":4}
   };
   var info=[
     {u:"Unit 50-1",tot:2638.75,ps:[2026,7,16],pf:[2026,12,15],nw:169},
-    {u:"Unit 50-2",tot:2052,ps:[2026,9,20],pf:[2026,12,15],nw:151},
+    {u:"Unit 50-2",tot:2052,ps:[2026,9,20],pf:[2026,12,15],nw:153},
     {u:"Unit 51-1",tot:266.5,ps:[2026,8,25],pf:[2026,12,15],nw:46},
-    {u:"Unit 51-2",tot:1440,ps:[2026,9,20],pf:[2026,12,15],nw:158},
+    {u:"Unit 51-2",tot:1440,ps:[2026,9,20],pf:[2026,12,15],nw:167},
     {u:"Unit 18",tot:750,ps:[2026,11,14],pf:[2026,12,15],nw:141},
-    {u:"Unit 72-1",tot:2853.25,ps:[2026,10,5],pf:[2026,12,10],nw:106},
+    {u:"Unit 72-1",tot:2853.25,ps:[2026,10,5],pf:[2026,12,10],nw:113},
     {u:"Unit 72-2",tot:492,ps:[2026,12,3],pf:[2026,12,16],nw:11},
     {u:"Unit 72-3",tot:436,ps:[2026,12,11],pf:[2026,12,19],nw:14},
-    {u:"Unit 72-4",tot:3891.75,ps:[2026,10,25],pf:[2026,12,24],nw:208},
+    {u:"Unit 72-4",tot:3891.75,ps:[2026,10,25],pf:[2026,12,24],nw:233},
     {u:"FLARE",tot:4948.8,ps:[2026,10,14],pf:[2026,12,2],nw:211,manual:true},
-    {u:"TANK A",tot:7425,ps:[2026,11,1],pf:[2027,1,15],nw:92,manual:true},
+    {u:"TANK A",tot:7425,ps:[2026,11,1],pf:[2027,1,15],nw:114,manual:true},
     {u:"TANK B",tot:7425,ps:[2026,12,1],pf:[2027,2,7],nw:1,manual:true},
     {u:"BOG",tot:3229.8,ps:[2026,11,28],pf:[2027,1,4],nw:0,manual:true}
   ];
-  var CUT=new Date(2026,11,20);
+  var CUT=new Date(2026,11,22);
   function toD(a){return new Date(a[0],a[1]-1,a[2]);}
   function addD(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
   function diff(a,b){return Math.round((a-b)/864e5);}
@@ -568,42 +567,38 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
     info.forEach(function(x){sumA+=x.act;sumW+=x.nw;sumT+=x.tot;if(x.f<x.s)bad.push(x.u);});
     function row(ok,t){return '<span class="'+(ok?'pos':'neg')+'">'+(ok?'✓':'✗')+'</span> '+t+'<br>';}
     var h='';
-    h+=row(Math.abs(sumA-10618.5)<0.005,'Total Actual DI = <b>'+fmt(sumA,2)+'</b> (Excel file (16): 10,618.50)');
-    h+=row(sumW===1308,'Weld count = <b>'+sumW+'</b> qualifying dated rows (Excel file (16): 1,308)');
-    h+=row(CUT.getFullYear()===2026&&CUT.getMonth()===11&&CUT.getDate()===20,'Cut-off = <b>'+fdt(CUT)+'</b>, latest qualifying Welding date');
+    h+=row(Math.abs(sumA-10952.25)<0.005,'Total Actual DI = <b>'+fmt(sumA,2)+'</b> (Excel file (18): 10,952.25)');
+    h+=row(sumW===1373,'Weld count = <b>'+sumW+'</b> qualifying dated rows (Excel file (18): 1,373)');
+    h+=row(CUT.getFullYear()===2026&&CUT.getMonth()===11&&CUT.getDate()===22,'Cut-off = <b>'+fdt(CUT)+'</b>, latest qualifying Welding date');
     h+=row(bad.length===0,'Plan finish is not before plan start in every area'+(bad.length?' (wrong in: '+bad.join(', ')+')':''));
     h+=row(info.length===13,'Original 13-area list retained');
-    h+=row(byName['TANK A'].act===753&&byName['TANK A'].nw===92,'TANK A Actual = 753 DI / 92 welds; manual Total DI 7,425 unchanged');
-    h+=row(byName['TANK B'].act===4&&byName['TANK B'].nw===1,'TANK B Actual = 4 DI / 1 weld, 26 Nov; now counted per file (16), subject to duplicate-code review');
-
     var EXPECT={
-      "Unit 50-1":[1756.25,169],"Unit 50-2":[1146,151],"Unit 51-1":[208.25,46],
-      "Unit 51-2":[1417.5,158],"Unit 18":[768.5,141],"Unit 72-1":[1898,106],
-      "Unit 72-2":[104,11],"Unit 72-3":[252,14],"Unit 72-4":[1068,208],
-      "FLARE":[1243,211],"TANK A":[753,92],"TANK B":[4,1],"BOG":[0,0]
+      "Unit 50-1":[1756.25,169],"Unit 50-2":[1162,153],"Unit 51-1":[208.25,46],
+      "Unit 51-2":[1424.25,167],"Unit 18":[768.5,141],"Unit 72-1":[2004,113],
+      "Unit 72-2":[104,11],"Unit 72-3":[252,14],"Unit 72-4":[1145,233],
+      "FLARE":[1243,211],"TANK A":[881,114],"TANK B":[4,1],"BOG":[0,0]
     };
     var PREV={
-      "Unit 50-1":[1756.25,169],"Unit 50-2":[1088,138],"Unit 51-1":[208.25,46],
-      "Unit 51-2":[1417.5,158],"Unit 18":[764.75,136],"Unit 72-1":[1710,95],
-      "Unit 72-2":[104,11],"Unit 72-3":[252,14],"Unit 72-4":[1065,207],
-      "FLARE":[1243,211],"TANK A":[538,58],"TANK B":[0,0],"BOG":[0,0]
+      "Unit 50-1":[1756.25,169],"Unit 50-2":[1154,152],"Unit 51-1":[208.25,46],
+      "Unit 51-2":[1417.5,158],"Unit 18":[768.5,141],"Unit 72-1":[1976,112],
+      "Unit 72-2":[104,11],"Unit 72-3":[252,14],"Unit 72-4":[1087,217],
+      "FLARE":[1243,211],"TANK A":[815,102],"TANK B":[4,1],"BOG":[0,0]
     };
-    var badA=[],dailyTotal=0,afterCut=[],oldPeriod=0,newPeriod=0,newDaily={};
+    var badA=[],dailyTotal=0,afterCut=[],oldPeriod=0,newPeriod=0;
     info.forEach(function(x){
       var ex=EXPECT[x.u];if(!ex||Math.abs(x.act-ex[0])>=0.005||x.nw!==ex[1])badA.push(x.u);
       x.rows.forEach(function(r){
         dailyTotal+=r.v;if(r.d>CUT)afterCut.push(x.u+' '+fdt(r.d));
-        if(r.d<=new Date(2026,11,17))oldPeriod+=r.v;
-        else{newPeriod+=r.v;var k=r.d.getDate();newDaily[k]=(newDaily[k]||0)+r.v;}
+        if(r.d<=new Date(2026,11,21))oldPeriod+=r.v;else newPeriod+=r.v;
       });
     });
-    h+=row(badA.length===0,'Actual totals and weld counts of all areas match Excel reference values'+(badA.length?' (differs: '+badA.join(', ')+')':''));
-    h+=row(Math.abs(dailyTotal-sumA)<0.005,'Daily Actual sum = <b>'+fmt(dailyTotal,2)+'</b>, matching area total');
-    h+=row(afterCut.length===0,'No embedded Actual date exceeds cut-off'+(afterCut.length?' ('+afterCut.join(', ')+')':''));
-    h+=row(Math.abs(oldPeriod-10136.75)<0.005&&Math.abs(newPeriod-481.75)<0.005,'Through 17 Dec recalculated = '+fmt(oldPeriod,2)+' DI / 1,244 source rows; 18–20 Dec = '+fmt(newPeriod,2)+' DI / 64 source rows');
-    h+=row(Math.abs((newDaily[18]||0)-179)<0.005&&Math.abs((newDaily[19]||0)-153.75)<0.005&&Math.abs((newDaily[20]||0)-149)<0.005,'18 Dec = 179 DI; 19 Dec = 153.75 DI; 20 Dec = 149 DI');
-    h+=row(Math.abs(sumA-10146.75-471.75)<0.005&&sumW-1243===65,'Change versus file (15) = <b>+471.75 DI / +65 welds</b>; history -10 DI / +1 dated row, new-date period 481.75 DI / 64 dated rows');
-    h+=row(Math.abs(sumT-37848.85)<0.005,'Retained dashboard Total DI = <b>'+fmt(sumT,2)+'</b>; Excel denominators were not substituted');
+    h+=row(badA.length===0,'All area Actual totals and weld counts match Excel reference values'+(badA.length?' (differs: '+badA.join(', ')+')':''));
+    h+=row(Math.abs(dailyTotal-sumA)<0.005,'Full-period daily Actual sum = <b>'+fmt(dailyTotal,2)+'</b>, matching area total');
+    h+=row(afterCut.length===0,'No embedded Actual date exceeds cut-off');
+    h+=row(Math.abs(oldPeriod-10785.5)<0.005&&Math.abs(newPeriod-166.75)<0.005,'History through 21 Dec = '+fmt(oldPeriod,2)+' DI / 1,334 source rows; 22 Dec = '+fmt(newPeriod,2)+' DI / 39 source rows');
+    h+=row(Math.abs(sumA-10785.5-166.75)<0.005&&sumW-1334===39,'Change versus file (17) = <b>+166.75 DI / +39 welds</b>, entirely dated 22 Dec');
+    h+=row(Math.abs(sumA-10618.5-333.75)<0.005&&sumW-1308===65,'Change versus full-code baseline (16) = <b>+333.75 DI / +65 welds</b>');
+    h+=row(Math.abs(sumT-37848.85)<0.005,'Retained dashboard Total DI = <b>'+fmt(sumT,2)+'</b>; Excel denominators not substituted');
     if(SC){
       var ci=SC.ci,okc=ci>=0&&ci<SC.days.length;
       h+=row(okc&&Math.abs(SC.A[ci]-sumA)<0.005,'S-curve Actual at cut-off = <b>'+fmt(okc?SC.A[ci]:0,2)+'</b>, matching area Actual');
@@ -621,41 +616,38 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
       if(Math.abs(pts[pts.length-1].v-FIELD[u])>0.6)badL.push(u+' ('+fmt(pts[pts.length-1].v,1)+' vs '+fmt(FIELD[u],1)+')');
     });
     h+=row(nL===13&&badL.length===0,'L3 area final values match Field DI within 0.6 rounding tolerance'+(badL.length?' (differs: '+badL.join(', ')+')':''));
-
-    h+='<br><b>Actual change vs file (15)</b><table class="tbl"><tr><th>Area</th><th>Actual DI</th><th>Welds</th><th>Change DI</th><th>Change welds</th></tr>';
+    h+='<br><b>Actual change vs file (17)</b><table class="tbl"><tr><th>Area</th><th>Actual DI</th><th>Welds</th><th>Change DI</th><th>Change welds</th></tr>';
     info.forEach(function(x){
       var p=PREV[x.u],da=x.act-p[0],dw=x.nw-p[1];
       h+='<tr><td>'+x.u+'</td><td>'+fmt(x.act,2)+'</td><td>'+x.nw+'</td><td>'+(da>0?'+':'')+fmt(da,2)+'</td><td>'+(dw>0?'+':'')+dw+'</td></tr>';
     });
-    h+='<tr><td><b>Total</b></td><td><b>'+fmt(sumA,2)+'</b></td><td><b>'+sumW+'</b></td><td><b>+471.75</b></td><td><b>+65</b></td></tr></table>';
-    h+='<br><b>Historical changes / date moves</b><br>TANK A 8 Nov: 8 → 12 DI (+4), row 1301. TANK B 26 Nov: 0 → 4 DI, row 12824. Unit 72-1 22 Oct: 18 → 0 DI; the 18 DI row 1865 moved to 18 Dec. Unit 72-1 26 Nov: 44 → 16 DI; 28 DI row 1521 moved to 24 Nov (0 → 28 DI). Net historical -10 DI.<br>';
-    h+='New-date 481.75 DI includes the re-dated 18 DI; do not label the entire period as newly added welds. Counts are qualifying row counts, not independently verified unique joints.<br>';
-
+    h+='<tr><td><b>Total</b></td><td><b>'+fmt(sumA,2)+'</b></td><td><b>'+sumW+'</b></td><td><b>+166.75</b></td><td><b>+39</b></td></tr></table>';
+    h+='<br><b>Historical differences / source review</b><br>No historical daily DI differences through 21 Dec and no changed/removed prior Actual rows or date moves were found between (17) and (18). All 39 additional qualifying rows are dated 22 Dec. Row counts are not independently verified unique joints.<br>';
+    h+='Retained file (17) backfill: Unit 50-2 +8 DI on 18 Dec, row 16740, CODE 1 50-ET-725224-05-046-1; daily 20 → 28 DI. File (17) added 159 DI /25 rows dated 21 Dec: TANK A 62/10, Unit 72-1 78/6, Unit 72-4 19/9.<br>';
     var EXCEL_TOTAL={
-      "Unit 50-1":2702.75,"Unit 50-2":2060,"Unit 51-1":265.75,"Unit 51-2":1449.5,
+      "Unit 50-1":2702.75,"Unit 50-2":2068,"Unit 51-1":265.75,"Unit 51-2":1450.25,
       "Unit 18":782,"Unit 72-1":2966.75,"Unit 72-2":492,"Unit 72-3":436,
-      "Unit 72-4":5412,"FLARE":4043.25,"TANK A":5266.25,"TANK B":5316.75,"BOG":1479.25
+      "Unit 72-4":5452,"FLARE":4103.25,"TANK A":5294.25,"TANK B":5316.75,"BOG":1479.25
     };
     var exSum=0;
-    h+='<br><b>Total DI comparison — review only; dashboard values unchanged</b><table class="tbl"><tr><th>Area</th><th>Dashboard Total DI</th><th>Excel (16) Total DI</th><th>Excel − Dashboard</th></tr>';
+    h+='<br><b>Total DI comparison — review only; dashboard values unchanged</b><table class="tbl"><tr><th>Area</th><th>Dashboard Total DI</th><th>Excel (18) Total DI</th><th>Excel − Dashboard</th></tr>';
     info.forEach(function(x){
       var v=EXCEL_TOTAL[x.u],dv=v-x.tot;exSum+=v;
       h+='<tr><td>'+x.u+(x.manual?' (manual)':'')+'</td><td>'+fmt(x.tot,2)+'</td><td>'+fmt(v,2)+'</td><td>'+(dv>0?'+':'')+fmt(dv,2)+'</td></tr>';
     });
     h+='<tr><td><b>Total</b></td><td><b>'+fmt(sumT,2)+'</b></td><td><b>'+fmt(exSum,2)+'</b></td><td><b>'+fmt(exSum-sumT,2)+'</b></td></tr></table>';
-    h+=row(Math.abs(exSum-32672.25)<0.005,'Eligible Excel Total DI = 32,672.25 for 13 areas, including undated rows; not the Actual total');
-    h+='Excel scope Total DI changes versus file (15): Unit 50-2 +8 DI; TANK A -3 DI; others unchanged.<br>';
-
+    h+=row(Math.abs(exSum-32809)<0.005,'Eligible Excel Total DI = 32,809.00 for 13 areas, including undated rows; not Actual');
+    h+='Excel scope Total changes vs (17): Unit 51-2 +0.75; TANK A +8; Unit 72-4 +40; total +48.75 DI. Others unchanged.<br>';
     h+='<br><b class="neg">Source anomalies — site verification needed</b><br>';
-    h+='TANK B row 12824 has CODE 1 50-ET-825001-08-013, the same as Unit 50-1 row 760. Same Welding date 26 Nov, but 4 vs 28 DI and different UNIT. TANK B now shows Actual under the stated rule; area assignment/code duplication is not independently confirmed.<br>';
-    h+='Other duplicate CODE 1 groups: 50-ET-825001-08-011 (rows 758, 12822); 51-ET-725224-03-051 (1170, 16580); 72-ET-725001-03-009-1 (12327, 12328). All qualifying rows retained; no deduplication.<br>';
-    h+='Blank TYPE excluded: TANK B 97 rows / 176.50 DI; Trestle 751 / 11,964.50 DI; LA 332 / 1,976.75 DI. Dated Trestle rows remain excluded. BOG has no qualifying Welding date.<br>';
-    h+='Unit 18 Actual 768.50 DI exceeds retained Total DI 750 by 18.50 DI. Original formulas retain negative remaining and potentially a past forecast; eligible Excel Total DI is 782.<br>';
-    h+='Excel review found no invalid nonblank Welding date, nonnumeric DI or zero-DI row in eligible PIPE scope.<br>';
-    h+='<br>Excel daily/area totals and file differences were checked. Code edits were reviewed by reading; JavaScript parsing, browser/chart interactions and exports were not runtime-tested. Checks use embedded values; no Excel is read at runtime.<br>';
+    h+='TANK B row 12824 duplicates CODE 1 50-ET-825001-08-013 of Unit 50-1 row 760: same Welding date 26 Nov, different UNIT and 4 vs 28 DI. TANK B Actual remains counted per rule; area assignment/code uniqueness is unconfirmed.<br>';
+    h+='Other duplicate CODE 1 groups retained: 50-ET-825001-08-011 (758/12822); 51-ET-725224-03-051 (1170/16580); 72-ET-725001-03-009-1 (12327/12328). No deduplication.<br>';
+    h+='Blank TYPE excluded: Trestle 751 rows /11,964.50 DI (all dated), LA 332 /1,976.75 DI (undated). TANK B blank-TYPE group remains absent, as in (17). BOG has no qualifying Welding date.<br>';
+    h+='Unit 18 Actual 768.50 exceeds retained Total DI 750 by 18.50 DI. Original formulas retain negative remaining/potential past forecast; Excel Total DI is 782.<br>';
+    h+='No invalid nonblank Welding date, nonnumeric DI or zero-DI row found in eligible PIPE scope.<br>';
+    h+='<br>Excel daily/area totals and source file differences were checked. Code edits were reviewed by reading; JavaScript parser, browser/chart execution and exports were not runtime-tested. Page checks use embedded reference values, not a live Excel read.<br>';
     document.getElementById('checks').innerHTML=h;
   }
-  // Export PowerPoint: original calculations and date ranges retained.
+  // Original browser PowerPoint export retained.
   var EXP_FF='system-ui,-apple-system,"Segoe UI",Arial,sans-serif';
   var MAPX=30,MAPY=116,MAPW=1100,X0=1160,X1=1890,CARDH=400,TY=MAPY+CARDH+26,RH=33;
   function mapH(){return Math.round(MAPW*H/W);}
@@ -932,7 +924,7 @@ body{margin:0;background:#fff}</style></head><body><div class="db" id="lspRoot">
     var msg=document.getElementById('expMsg');
     if(!pickedFile&&mapCache===null){pendingExport='pptx';msg.style.color='#8a5a00';msg.textContent='The plan image cannot be read automatically. Select LSPE.png in the window that opens; the export continues by itself.';document.getElementById('fi').click();return;}runExport();
   };
-  // Export HTML: original image/library embedding and current-frame persistence retained.
+  // Original HTML export retained, including library embedding/fallback.
   function blobToDataUrl(blob){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(fr.result);};fr.onerror=function(){rej(fr.error||new Error('Could not read the image'));};fr.readAsDataURL(blob);});}
   function chartSource(){
     var el=document.getElementById('lspChart');if(el&&el.textContent&&el.textContent.length>1000)return Promise.resolve(el.textContent);
